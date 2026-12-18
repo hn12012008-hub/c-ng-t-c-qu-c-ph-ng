@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn thi cuối kỳ Công tác Quốc phòng – An ninh (HUST) | 7 Đề × 20 Câu</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fcd34d;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --success-border: #166534;
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --danger-border: #7f1d1d;
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --warning-border: #78350f;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-stat {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .exam-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      color: inherit;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+    .exam-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+    .exam-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16);
+    }
+    .exam-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .exam-num {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+    }
+    .exam-score-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .exam-score-tag.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+    .exam-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .exam-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .control-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+    .seg button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      user-select: none;
+    }
+    .check-label input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .timer-box {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
+
+    .result-banner {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .result-banner.show { display: block; }
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .score-big {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .score-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .score-max { font-size: 15px; color: var(--text-muted); font-weight: 600; }
+    .result-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .stat-ok { color: var(--success); }
+    .stat-bad { color: var(--danger); }
+    .stat-skip { color: var(--text-muted); }
+    .result-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 20px;
+      align-items: start;
+    }
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+    .q-card.is-correct { border-color: var(--success-border); }
+    .q-card.is-wrong { border-color: var(--danger-border); }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .q-source {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .q-tools { display: flex; gap: 6px; }
+    .flag-btn.flagged {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .explain-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      font-size: 13.5px;
+      color: var(--text);
+      display: none;
+    }
+    .explain-box.show { display: block; }
+    .explain-box strong { color: var(--primary); }
+
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .sidebar h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .nav-item {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      position: relative;
+    }
+    .nav-item.answered {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .nav-item.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .nav-item.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .nav-item.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .legend-row { display: flex; align-items: center; gap: 6px; }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: inline-block;
+    }
+    .dot.ans { background: var(--primary-soft); border-color: var(--primary); }
+    .dot.ok { background: var(--success-soft); border-color: var(--success); }
+    .dot.bad { background: var(--danger-soft); border-color: var(--danger); }
+    .dot.flag { background: #f59e0b; border-color: #f59e0b; border-radius: 50%; }
+
+    .side-summary {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .submit-btn { width: 100%; padding: 11px 16px; font-size: 14.5px; }
+    .mini-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .empty-filter {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { position: static; order: -1; }
+      .nav-grid { grid-template-columns: repeat(10, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 12px; }
+      .nav-grid { grid-template-columns: repeat(5, 1fr); }
+      .q-card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">QPAN</div>
+        <div>
+          <h1>Ôn thi Công tác Quốc phòng – An ninh (HUST)</h1>
+          <p>7 đề thi × 20 câu = 140 câu chuẩn 7 bài giảng mới &amp; lọc sát đề thi HUST</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill-stat" id="overallProgress">Hoàn thành: 0/7 đề</span>
+        <button class="btn btn-sm" id="themeToggle" type="button">Chế độ tối</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="exam-grid" id="examGrid" aria-label="Danh sách 7 đề thi"></section>
+
+    <section class="control-bar" aria-label="Cấu hình bài thi">
+      <div class="control-group">
+        <div class="seg" role="group" aria-label="Chế độ làm bài">
+          <button type="button" id="modeExamBtn" class="active">Thi thử</button>
+          <button type="button" id="modePracticeBtn">Ôn tập (hiện ngay)</button>
+        </div>
+        <label class="check-label" title="Áp dụng cách tính điểm đề thi HUST: Đúng +0,5đ; Sai -0,25đ; Bỏ trống 0đ">
+          <input type="checkbox" id="penaltyToggle" />
+          <span>Trừ điểm HUST (+0,5 / -0,25)</span>
+        </label>
+        <label class="check-label" id="timerWrap">
+          <input type="checkbox" id="timerToggle" checked />
+          <span>Đếm ngược 20p</span>
+        </label>
+        <span class="timer-box" id="timerDisplay">20:00</span>
+      </div>
+      <div class="control-group">
+        <button type="button" class="btn" id="shuffleBtn">Xáo câu &amp; đáp án</button>
+        <button type="button" class="btn" id="resetBtn">Làm lại đề này</button>
+      </div>
+    </section>
+
+    <section class="result-banner" id="resultBanner" aria-live="polite">
+      <div class="result-top">
+        <div class="score-big">
+          <span class="score-value" id="scoreValue">0.00</span>
+          <span class="score-max" id="scoreMax">/ 10 điểm</span>
+        </div>
+        <div class="result-stats" id="resultStats"></div>
+      </div>
+      <div class="result-actions">
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="filter-pill active" data-filter="all">Tất cả</button>
+          <button type="button" class="filter-pill" data-filter="wrong">Chỉ câu sai</button>
+          <button type="button" class="filter-pill" data-filter="unanswered">Chưa làm</button>
+        </div>
+        <div class="control-group">
+          <button type="button" class="btn btn-sm" id="retryWrongBtn" style="display:none;">Làm lại chỉ các câu sai</button>
+          <button type="button" class="btn btn-sm" id="retryAllBtn">Làm lại cả đề</button>
+          <button type="button" class="btn btn-primary btn-sm" id="nextExamBtn">Sang đề tiếp theo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="questions-list" id="questionsList"></div>
+      <aside class="sidebar">
+        <h3 id="sidebarTitle">Phiếu trả lời — Đề 1</h3>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend">
+          <div class="legend-row"><span class="dot"></span>Chưa làm</div>
+          <div class="legend-row"><span class="dot ans"></span>Đã chọn</div>
+          <div class="legend-row"><span class="dot ok"></span>Đúng</div>
+          <div class="legend-row"><span class="dot bad"></span>Sai</div>
+          <div class="legend-row"><span class="dot flag"></span>Gắn cờ</div>
+        </div>
+        <div class="side-summary">
+          <span id="answeredCount">Đã chọn: 0/20</span>
+          <span id="flaggedCount">Gắn cờ: 0</span>
+        </div>
+        <button type="button" class="btn btn-primary submit-btn" id="submitBtn">Nộp bài &amp; Chấm điểm</button>
+        <p class="mini-note" id="gradingNote">Thang thường: +0,5đ/câu đúng, sai không trừ điểm.</p>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const EXAMS = [
+      {
+        id: 1,
+        title: "Đề 1: Tổng hợp chuẩn cuối kỳ #1",
+        subtitle: "Phủ đều 7 bài + câu tủ sát từ tailieuhust.com",
+        questions: [
+          {
+            source: "Lọc sát link • Bài 1 (Mục 2.1.1)",
+            q: "Âm mưu cơ bản của chiến lược “Diễn biến hòa bình” do các thế lực thù địch tiến hành chống phá cách mạng Việt Nam là gì?",
+            options: [
+              "Kích động đòi thực hiện đa nguyên chính trị, đa đảng đối lập.",
+              "Xóa bỏ vai trò lãnh đạo của Đảng, xóa bỏ chế độ XHCN, lái nước ta đi theo con đường tư bản chủ nghĩa và lệ thuộc vào chủ nghĩa đế quốc.",
+              "Thực hiện “phi chính trị hóa” lực lượng quân đội và công an nhân dân.",
+              "Tạo dựng các tổ chức phản động ở vùng đồng bào dân tộc thiểu số."
+            ],
+            ans: 1,
+            explain: "Bài 1 (Mục 2.1.1): Âm mưu chống phá là xóa bỏ vai trò lãnh đạo của Đảng, xóa bỏ chế độ XHCN, lái nước ta đi theo con đường CNTB và lệ thuộc vào CNĐQ. Các phương án khác là thủ đoạn cụ thể."
+          },
+          {
+            source: "Lọc sát link • Bài 1 (Mục 2.2.4)",
+            q: "Nguyên tắc xử lý trong đấu tranh chống bạo loạn lật đổ là gì?",
+            options: [
+              "Nhanh gọn, kiên quyết, linh hoạt, đúng đối tượng, sử dụng lực lượng và phương thức đấu tranh phù hợp, không để lan rộng kéo dài.",
+              "Sử dụng lực lượng vũ trang tại chỗ kết hợp với quần chúng nhân dân để xử lý ngay từ đầu.",
+              "Kiên quyết dùng lực lượng vũ trang trấn áp trên diện rộng ngay khi có biểu hiện gây rối.",
+              "Giải quyết bằng biện pháp vận động, tuyên truyền là duy nhất để tránh gây dư luận xấu."
+            ],
+            ans: 0,
+            explain: "Bài 1 (Mục 2.2.4): Nguyên tắc xử lý trong đấu tranh chống bạo loạn lật đổ là nhanh gọn, kiên quyết, linh hoạt, đúng đối tượng, sử dụng lực lượng và phương thức đấu tranh phù hợp, không để lan rộng kéo dài."
+          },
+          {
+            source: "Lọc sát link • Bài 1 (Mục 3.2.1)",
+            q: "Theo quan điểm chỉ đạo của Đảng ta, đấu tranh chống chiến lược “Diễn biến hòa bình” có vị trí như thế nào?",
+            options: [
+              "Là nhiệm vụ quan trọng duy nhất trong sự nghiệp bảo vệ Tổ quốc hiện nay.",
+              "Là nhiệm vụ trọng tâm hàng đầu trong phát triển kinh tế – xã hội hiện nay.",
+              "Là nhiệm vụ cấp bách hàng đầu trong các nhiệm vụ quốc phòng – an ninh hiện nay để bảo vệ vững chắc Tổ quốc XHCN.",
+              "Là nhiệm vụ trước mắt của riêng lực lượng quân đội và công an nhân dân."
+            ],
+            ans: 2,
+            explain: "Bài 1 (Mục 3.2.1): Chống chiến lược “DBHB” là nhiệm vụ cấp bách hàng đầu trong các nhiệm vụ quốc phòng – an ninh hiện nay để bảo vệ vững chắc Tổ quốc XHCN."
+          },
+          {
+            source: "Lọc sát link • Bài 2 (Mục 2.3)",
+            q: "Tôn giáo bao gồm những tính chất cơ bản nào sau đây?",
+            options: [
+              "Tính dân tộc, tính lịch sử và tính chính trị.",
+              "Tính lịch sử, tính văn hóa và tính chính trị.",
+              "Tính dân tộc, tính quần chúng và tính cực đoan.",
+              "Tính lịch sử, tính quần chúng và tính chính trị."
+            ],
+            ans: 3,
+            explain: "Bài 2 (Mục 2.3): Tôn giáo có 3 tính chất cơ bản gồm: tính lịch sử, tính quần chúng và tính chính trị."
+          },
+          {
+            source: "Lọc sát link • Bài 2 (Mục 2.5.2)",
+            q: "Quan điểm, chính sách tôn giáo của Đảng và Nhà nước ta hiện nay khẳng định làm công tác tôn giáo là trách nhiệm của:",
+            options: [
+              "Toàn Đảng, toàn dân và riêng các tổ chức tôn giáo hợp pháp.",
+              "Toàn bộ hệ thống chính trị do Đảng lãnh đạo.",
+              "Chủ yếu của đội ngũ cán bộ chuyên trách làm công tác tôn giáo.",
+              "Chính quyền các địa phương nơi có đông đồng bào theo tôn giáo."
+            ],
+            ans: 1,
+            explain: "Bài 2 (Mục 2.5.2): Làm công tác tôn giáo là trách nhiệm của toàn bộ hệ thống chính trị do Đảng lãnh đạo."
+          },
+          {
+            source: "Lọc sát link • Bài 2 (Mục 1.2.2)",
+            q: "Trong công tác dân tộc hiện nay, Đảng và Nhà nước ta tập trung vào nội dung nào sau đây?",
+            options: [
+              "Khắc phục sự cách biệt về trình độ phát triển kinh tế – xã hội, nâng cao đời sống đồng bào dân tộc thiểu số, giữ gìn và phát huy bản sắc văn hóa dân tộc.",
+              "Xóa bỏ hoàn toàn sự cách biệt về trình độ phát triển kinh tế – xã hội giữa các dân tộc trong ngắn hạn.",
+              "Chỉ tập trung ưu tiên đầu tư phát triển kinh tế cho các dân tộc thiểu số ở biên giới.",
+              "Đồng nhất bản sắc văn hóa giữa các dân tộc để tăng cường sự thống nhất quốc gia."
+            ],
+            ans: 0,
+            explain: "Bài 2 (Mục 1.2.2): Đảng và Nhà nước tập trung khắc phục (không dùng từ “xóa bỏ”) sự cách biệt về trình độ phát triển kinh tế – xã hội, nâng cao đời sống đồng bào DTTS, giữ gìn và phát huy bản sắc văn hóa dân tộc."
+          },
+          {
+            source: "Bài 3 • Mục 1.2b",
+            q: "Theo Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017), các tội phạm về môi trường được quy định tại Chương XIX gồm bao nhiêu tội danh và từ điều nào đến điều nào?",
+            options: [
+              "Gồm 10 tội danh, từ Điều 235 đến Điều 244.",
+              "Gồm 12 tội danh, từ Điều 230 đến Điều 241.",
+              "Gồm 12 tội danh, từ Điều 235 đến Điều 246.",
+              "Gồm 14 tội danh, từ Điều 235 đến Điều 248."
+            ],
+            ans: 2,
+            explain: "Bài 3 (Mục 1.2b): Tội phạm về môi trường được quy định tại Chương XIX Bộ luật Hình sự 2015 (sđbs 2017) gồm 12 tội danh từ Điều 235 đến Điều 246."
+          },
+          {
+            source: "Bài 3 • Mục 1.2b (Tìm câu sai)",
+            q: "Tìm nhận định SAI về dấu hiệu pháp lý của tội phạm về môi trường:",
+            options: [
+              "Hầu hết các tội phạm về môi trường có cấu thành tội phạm vật chất.",
+              "Chủ thể của tội phạm về môi trường có thể là cá nhân có đủ năng lực trách nhiệm hình sự hoặc pháp nhân thương mại.",
+              "Hầu hết tội phạm về môi trường thực hiện hành vi phạm tội dưới hình thức lỗi cố ý.",
+              "Động cơ và mục đích phạm tội là dấu hiệu bắt buộc trong cấu thành tội phạm của các tội phạm về môi trường."
+            ],
+            ans: 3,
+            explain: "Bài 3 (Mục 1.2b): Động cơ, mục đích phạm tội đa dạng nhưng KHÔNG phải là dấu hiệu bắt buộc trong cấu thành tội phạm của các tội phạm về môi trường."
+          },
+          {
+            source: "Bài 3 • Mục 2.3a",
+            q: "Trong các cơ quan bảo vệ pháp luật, lực lượng nào là lực lượng chính, nòng cốt, xung kích tham gia trực tiếp, toàn diện vào phòng, chống tội phạm và vi phạm pháp luật về bảo vệ môi trường?",
+            options: [
+              "Lực lượng Thanh tra môi trường.",
+              "Lực lượng Công an nhân dân.",
+              "Lực lượng Kiểm lâm và Hải quan.",
+              "Viện kiểm sát nhân dân và Tòa án nhân dân."
+            ],
+            ans: 1,
+            explain: "Bài 3 (Mục 2.3a): Lực lượng Công an nhân dân là lực lượng chính, tham gia trực tiếp, toàn diện; là lực lượng nòng cốt, xung kích trong phòng, chống VPPL về BVMT."
+          },
+          {
+            source: "Bài 4 • Mục 1.1.1",
+            q: "Pháp luật về bảo đảm trật tự, an toàn giao thông là một bộ phận của hệ thống pháp luật nào?",
+            options: [
+              "Hệ thống pháp luật hành chính nhà nước.",
+              "Hệ thống pháp luật hình sự nhà nước.",
+              "Hệ thống pháp luật dân sự nhà nước.",
+              "Hệ thống pháp luật kinh tế – thương mại nhà nước."
+            ],
+            ans: 0,
+            explain: "Bài 4 (Mục 1.1.1): Pháp luật về BĐTT, ATGT là một bộ phận của hệ thống pháp luật hành chính nhà nước."
+          },
+          {
+            source: "Bài 4 • Mục 1.1.1",
+            q: "Văn bản nào quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe?",
+            options: [
+              "Nghị định số 151/2024/NĐ-CP.",
+              "Nghị định số 81/2026/NĐ-CP.",
+              "Nghị định số 168/2024/NĐ-CP (được sửa đổi, bổ sung bởi Nghị định số 238/2026/NĐ-CP).",
+              "Nghị định số 45/2022/NĐ-CP."
+            ],
+            ans: 2,
+            explain: "Bài 4 (Mục 1.1.1): Nghị định số 168/2024/NĐ-CP (và Nghị định 238/2026/NĐ-CP sửa đổi, bổ sung) quy định xử phạt VPHC đường bộ, trừ điểm, phục hồi điểm GPLX. NĐ 151/2024 quy định chi tiết Luật TTATGTĐB; NĐ 81/2026 về đường sắt; NĐ 45/2022 về môi trường."
+          },
+          {
+            source: "Bài 4 • Mục 2.1",
+            q: "Hai hình thức cơ bản trong phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là gì?",
+            options: [
+              "Tuyên truyền và cưỡng chế.",
+              "Phòng ngừa và đấu tranh.",
+              "Tuần tra kiểm soát và xử phạt hành chính.",
+              "Khắc phục hậu quả và cải tạo người vi phạm."
+            ],
+            ans: 1,
+            explain: "Bài 4 (Mục 2.1): Phòng ngừa và đấu tranh là hai hình thức cơ bản trong phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông."
+          },
+          {
+            source: "Lọc sát link • Bài 5 (Mục 2.2.1)",
+            q: "Chủ thể của hoạt động phòng, chống tội phạm xâm phạm danh dự, nhân phẩm của người khác bao gồm:",
+            options: [
+              "Quốc hội, Hội đồng nhân dân các cấp.",
+              "Chính phủ, Ủy ban nhân dân các cấp và các cơ quan bảo vệ pháp luật (Công an, Viện kiểm sát, Tòa án).",
+              "Các tổ chức xã hội, tổ chức quần chúng tự quản và công dân.",
+              "Tất cả các phương án trên."
+            ],
+            ans: 3,
+            explain: "Bài 5 (Mục 2.2.1): Chủ thể hoạt động phòng, chống tội phạm bao gồm Quốc hội/HĐND các cấp, Chính phủ/UBND các cấp, các cơ quan quản lý chuyên môn, tổ chức xã hội/quần chúng tự quản, cơ quan bảo vệ pháp luật và công dân."
+          },
+          {
+            source: "Bài 5 • Mục 1.1.2",
+            q: "Về dấu hiệu pháp lý của các tội xâm phạm danh dự, nhân phẩm của con người, nhận định nào sau đây là ĐÚNG?",
+            options: [
+              "Đối tượng tác động của các tội phạm này bao gồm cả người còn sống và người đã chết.",
+              "Phần lớn các tội phạm xâm phạm danh dự, nhân phẩm được thực hiện với lỗi vô ý.",
+              "Chủ thể của các tội phạm này chỉ có thể là cá nhân có năng lực trách nhiệm hình sự và đạt độ tuổi nhất định, không bao gồm pháp nhân thương mại.",
+              "Pháp nhân thương mại có thể là chủ thể của mọi tội phạm xâm phạm danh dự, nhân phẩm."
+            ],
+            ans: 2,
+            explain: "Bài 5 (Mục 1.1.2): Đối tượng tác động là cơ thể còn sống; lỗi chủ yếu là cố ý trực tiếp; pháp nhân thương mại KHÔNG phải chủ thể của các tội xâm phạm nhân phẩm, danh dự."
+          },
+          {
+            source: "Bài 5 • Mục 2.1",
+            q: "Trong công tác đấu tranh phòng, chống tội phạm xâm phạm danh dự, nhân phẩm, đâu là phương hướng chính và là tư tưởng chỉ đạo?",
+            options: [
+              "Phòng ngừa tội phạm, không để tội phạm xảy ra.",
+              "Xử lý hình sự thật nghiêm khắc sau khi tội phạm xảy ra.",
+              "Tập trung cải tạo phạm nhân tại các cơ sở giam giữ.",
+              "Khuyến khích người dân tự điều tra và xử lý người vi phạm."
+            ],
+            ans: 0,
+            explain: "Bài 5 (Mục 2.1): Phòng ngừa tội phạm là phương hướng chính, là tư tưởng chỉ đạo trong công tác đấu tranh phòng chống tội phạm, phòng ngừa không để tội phạm xảy ra."
+          },
+          {
+            source: "Bài 6 • Mục 1.1.1a",
+            q: "“An ninh thông tin mạng” là sự bảo đảm những thuộc tính nào của thông tin trên không gian mạng?",
+            options: [
+              "Tính công khai, tính phổ biến, tính tức thời.",
+              "Tính nguyên vẹn, tính bảo mật, tính khả dụng.",
+              "Tính ẩn danh, tính bảo mật, tính liên thông.",
+              "Tính chính xác, tính tốc độ, tính đa dạng."
+            ],
+            ans: 1,
+            explain: "Bài 6 (Mục 1.1.1a): An ninh thông tin mạng là sự bảo đảm tính nguyên vẹn, tính bảo mật, tính khả dụng của thông tin trên không gian mạng."
+          },
+          {
+            source: "Bài 6 • Mục 2.3.2",
+            q: "Theo bài giảng, Luật An ninh mạng năm 2025 (Luật số 116/2025/QH15) có kết cấu và thời điểm có hiệu lực như thế nào?",
+            options: [
+              "Gồm 07 chương, 43 điều, có hiệu lực từ ngày 01/01/2019.",
+              "Gồm 08 chương, 30 điều, có hiệu lực từ ngày 01/01/2026.",
+              "Gồm 08 chương, 45 điều, chính thức có hiệu lực từ ngày 01/7/2026.",
+              "Gồm 10 chương, 45 điều, có hiệu lực từ ngày 10/12/2025."
+            ],
+            ans: 2,
+            explain: "Bài 6 (Mục 2.3.2): Luật An ninh mạng 2025 (116/2025/QH15) gồm 08 chương và 45 điều, chính thức có hiệu lực từ ngày 01/7/2026."
+          },
+          {
+            source: "Bài 6 • Mục 2.2.4 & 2.2.5",
+            q: "Hình thức tấn công phát tán đường link gây tò mò dẫn tới một website có giao diện giống 100% Facebook hoặc ngân hàng để đánh cắp tài khoản, mật khẩu của người dùng là gì?",
+            options: [
+              "Phishing.",
+              "Keylog.",
+              "Dò mật khẩu.",
+              "Tấn công DDoS."
+            ],
+            ans: 0,
+            explain: "Bài 6 (Mục 2.2.4 & 2.2.5): Hình thức Phishing giả mạo website giống hệt trang uy tín (Facebook, ngân hàng) để lừa người dùng đăng nhập và chiếm đoạt tài khoản, mật khẩu."
+          },
+          {
+            source: "Bài 7 • Mục 3.1",
+            q: "Đảng Cộng sản Việt Nam chính thức sử dụng thuật ngữ “an ninh phi truyền thống” lần đầu tiên tại kỳ Đại hội nào?",
+            options: [
+              "Đại hội đại biểu toàn quốc lần thứ X (4/2006).",
+              "Đại hội đại biểu toàn quốc lần thứ XI (4/2011).",
+              "Đại hội đại biểu toàn quốc lần thứ XII (01/2016).",
+              "Đại hội đại biểu toàn quốc lần thứ XIII (2021)."
+            ],
+            ans: 1,
+            explain: "Bài 7 (Mục 3.1): Tại Đại hội đại biểu toàn quốc lần thứ XI (4/2011), Đảng ta chính thức sử dụng thuật ngữ an ninh phi truyền thống."
+          },
+          {
+            source: "Bài 7 • Mục 1.2",
+            q: "Đâu là tiêu chuẩn quan trọng để phân biệt một vấn đề thuộc lĩnh vực an ninh phi truyền thống với một vấn đề an ninh quốc gia riêng lẻ của một nhà nước?",
+            options: [
+              "Luôn sử dụng bạo lực vũ trang để đe dọa trực tiếp chủ quyền lãnh thổ.",
+              "Chỉ tác động đến lĩnh vực kinh tế – tài chính trong phạm vi nội địa.",
+              "Giải quyết chủ yếu bằng biện pháp quân sự, ngoại giao là hỗ trợ.",
+              "Có đặc điểm mở rộng, lan tỏa nhanh và có tính xuyên quốc gia rõ nét."
+            ],
+            ans: 3,
+            explain: "Bài 7 (Mục 1.2): Đặc điểm mở rộng, lan tỏa nhanh và có tính xuyên quốc gia rõ nét là tiêu chuẩn quan trọng để phân biệt vấn đề an ninh phi truyền thống với vấn đề an ninh quốc gia riêng lẻ."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Đề 2: Chuyên đề Bài 1 — DBHB & BLLĐ",
+        subtitle: "Chiến lược Diễn biến hòa bình, bạo loạn lật đổ",
+        questions: [
+          {
+            source: "Bài 1 • Mục 1.1.1",
+            q: "Theo khái niệm nêu trong bài giảng, chiến lược “Diễn biến hòa bình” tiến hành lật đổ chế độ chính trị của các nước tiến bộ, trước hết là các nước XHCN từ bên trong bằng biện pháp chủ yếu nào?",
+            options: [
+              "Biện pháp quân sự kết hợp ngoại giao.",
+              "Biện pháp phi quân sự.",
+              "Biện pháp tiến công vũ trang chớp nhoáng.",
+              "Biện pháp bao vây quân sự toàn diện."
+            ],
+            ans: 1,
+            explain: "Bài 1 (Mục 1.1.1): “Diễn biến hòa bình” là chiến lược cơ bản nhằm lật đổ chế độ chính trị từ bên trong bằng biện pháp phi quân sự (chiến tranh tâm lý, cài cắm gián điệp, cô lập kinh tế...)."
+          },
+          {
+            source: "Lọc sát link • Bài 1 (Mục 1.1.2)",
+            q: "Các hình thức của bạo loạn lật đổ bao gồm:",
+            options: [
+              "Bạo loạn chính trị.",
+              "Bạo loạn vũ trang.",
+              "Bạo loạn chính trị kết hợp với bạo loạn vũ trang.",
+              "Tất cả các hình thức trên."
+            ],
+            ans: 3,
+            explain: "Bài 1 (Mục 1.1.2): Bạo loạn lật đổ gồm 3 hình thức: bạo loạn chính trị, bạo loạn vũ trang, bạo loạn chính trị kết hợp với bạo loạn vũ trang."
+          },
+          {
+            source: "Lọc sát link • Bài 1 (Mục 3.1.1)",
+            q: "Một trong những mục tiêu phòng, chống chiến lược “Diễn biến hòa bình”, bạo loạn lật đổ ở nước ta là:",
+            options: [
+              "Giữ vững ổn định chính trị, tạo môi trường hòa bình ổn định để đẩy mạnh sự nghiệp CNH, HĐH đất nước.",
+              "Xóa bỏ hoàn toàn các thành phần kinh tế tư nhân.",
+              "Ngừng mở cửa hội nhập kinh tế quốc tế để phòng ngừa xâm nhập.",
+              "Chỉ tập trung phát triển tiềm lực quân sự, gác lại phát triển kinh tế."
+            ],
+            ans: 0,
+            explain: "Bài 1 (Mục 3.1.1): Ba mục tiêu gồm: làm thất bại âm mưu thủ đoạn DBHB; giữ vững ổn định chính trị tạo môi trường hòa bình để CNH, HĐH đất nước; bảo vệ vững chắc độc lập chủ quyền, toàn vẹn lãnh thổ, ANQG."
+          },
+          {
+            source: "Lọc sát link • Bài 1 (Tìm câu sai)",
+            q: "Tìm câu trả lời SAI: Nội dung chính của chiến lược “Diễn biến hòa bình” là:",
+            options: [
+              "Khai thác, lợi dụng các khó khăn, sai sót của ta để tạo bước chuyển hóa.",
+              "Công khai tiến công quân sự trực tiếp làm phương thức chủ yếu.",
+              "Kích động các mâu thuẫn dân tộc, tôn giáo, sắc tộc.",
+              "Sử dụng thủ đoạn về văn hóa, tư tưởng để ngầm phá từ bên trong."
+            ],
+            ans: 1,
+            explain: "Bài 1 (Mục 1.1.1): Đặc trưng nổi bật của chiến lược “DBHB” là không trực tiếp dùng chiến tranh quân sự mà dùng biện pháp phi quân sự để phá hoại từ bên trong."
+          },
+          {
+            source: "Lọc sát link • Bài 1 (Tìm câu sai)",
+            q: "Tìm câu trả lời SAI: Thủ đoạn của chiến lược “Diễn biến hòa bình” đối với cách mạng Việt Nam là:",
+            options: [
+              "Lợi dụng kinh tế tư nhân để từng bước làm mất vai trò chủ đạo của kinh tế Nhà nước.",
+              "Chống phá trên lĩnh vực chính trị, tư tưởng – văn hóa.",
+              "Phát động chiến tranh công nghệ cao làm biện pháp duy nhất.",
+              "Tuyên truyền, kích động nhằm “phi chính trị hóa” lực lượng vũ trang."
+            ],
+            ans: 2,
+            explain: "Bài 1 (Mục 2.1.2): Các thế lực thù địch tiến hành chống phá toàn diện trên các lĩnh vực (chính trị, kinh tế, tư tưởng-văn hóa, dân tộc-tôn giáo, QP-AN, đối ngoại) bằng thủ đoạn DBHB, không phải phát động chiến tranh công nghệ cao làm biện pháp duy nhất."
+          },
+          {
+            source: "Bài 1 • Mục 1.2.2",
+            q: "Trong quá trình hình thành và phát triển chiến lược “Diễn biến hòa bình”, giai đoạn 1981 – 1994 (gắn với chiến lược “vượt trên ngăn chặn” của Tổng thống Mỹ G. Bush cha) được xác định là giai đoạn nào?",
+            options: [
+              "Giai đoạn manh nha hình thành.",
+              "Giai đoạn hoàn thiện và trở thành chiến lược.",
+              "Giai đoạn ráo riết đẩy mạnh.",
+              "Giai đoạn chuyển hướng sang châu Á."
+            ],
+            ans: 1,
+            explain: "Bài 1 (Mục 1.2.1–1.2.3): Giai đoạn 1945–1980 là manh nha hình thành; 1981–1994 là hoàn thiện và trở thành chiến lược; từ 1995 đến nay là ráo riết đẩy mạnh."
+          },
+          {
+            source: "Bài 1 • Mục 1.2.3",
+            q: "Trong giai đoạn từ năm 1995 đến nay, các cuộc “cách mạng màu sắc” diễn ra tại Gruzia (2003), Ukraina (2004, 2014) và Kyrgyzstan (2005) lần lượt có tên gọi là:",
+            options: [
+              "Cách mạng Hoa hồng; Cách mạng Cam, Hoa hướng dương; Cách mạng Hoa Tulip.",
+              "Cách mạng Hoa nhài; Cách mạng Hoa hồng; Cách mạng Hoa sen.",
+              "Cách mạng Hoa Tulip; Cách mạng Nhung; Cách mạng Cam.",
+              "Cách mạng Xanh; Cách mạng Hoa hồng; Cách mạng Hoa hướng dương."
+            ],
+            ans: 0,
+            explain: "Bài 1 (Mục 1.2.3): Cách mạng hoa hồng ở Gruzia (2003); Cách mạng cam, hoa hướng dương ở Ukraina (2004, 2014); Cách mạng hoa Tulip ở Kyrgyzstan (2005)."
+          },
+          {
+            source: "Bài 1 • Mục 1.2.1",
+            q: "Tổng thống Mỹ nào đã đưa ra chính sách “cây gậy với củ cà rốt” (vừa đe dọa sức mạnh quân sự vừa mua chuộc về kinh tế) vào những năm 70 của thế kỷ XX?",
+            options: [
+              "Tổng thống Truman.",
+              "Tổng thống Eisenhower.",
+              "Tổng thống Kennedy.",
+              "Tổng thống Nixon (Níchxơn)."
+            ],
+            ans: 3,
+            explain: "Bài 1 (Mục 1.2.1): Những năm 70 của thế kỷ XX, Tổng thống Níchxơn đưa ra chính sách “cây gậy với củ cà rốt”. Kennedy đưa ra “phản ứng linh hoạt” và “mũi tên và cành ôliu”."
+          },
+          {
+            source: "Bài 1 • Mục 2.1.2",
+            q: "Các thế lực thù địch xác định tiến công trên lĩnh vực nào là “mũi đột phá”, là vũ khí lợi hại nhất để làm tan rã niềm tin và tạo “khoảng trống về ý thức hệ”?",
+            options: [
+              "Lĩnh vực kinh tế.",
+              "Lĩnh vực đối ngoại.",
+              "Lĩnh vực tư tưởng – văn hóa.",
+              "Lĩnh vực quốc phòng – an ninh."
+            ],
+            ans: 2,
+            explain: "Bài 1 (Mục 2.1.2): Các thế lực thù địch xác định tiến công trên lĩnh vực tư tưởng, văn hóa là “mũi đột phá”, là vũ khí lợi hại nhất."
+          },
+          {
+            source: "Bài 1 • Mục 2.1.2",
+            q: "Khi chống phá trên lĩnh vực kinh tế, các thế lực thù địch khuyến khích phát triển kinh tế tư nhân nhằm từng bước làm mất vai trò gì của thành phần kinh tế Nhà nước?",
+            options: [
+              "Vai trò chủ đạo.",
+              "Vai trò động lực duy nhất.",
+              "Vai trò hỗ trợ hành chính.",
+              "Vai trò trung gian thương mại."
+            ],
+            ans: 0,
+            explain: "Bài 1 (Mục 2.1.2): Kinh tế nhà nước đóng vai trò chủ đạo; địch khuyến khích phát triển kinh tế tư nhân nhằm từng bước làm mất vai trò chủ đạo của thành phần kinh tế Nhà nước."
+          },
+          {
+            source: "Bài 1 • Mục 2.1.2",
+            q: "Trên lĩnh vực quốc phòng, an ninh, thủ đoạn đặc biệt nguy hiểm của chiến lược “Diễn biến hòa bình” nhằm tách quân đội ra khỏi sự lãnh đạo của Đảng là:",
+            options: [
+              "Cắt giảm hoàn toàn trang bị kỹ thuật.",
+              "Thực hiện “phi chính trị hóa” quân đội.",
+              "Xây dựng quân đội thường trực quy mô lớn.",
+              "Chuyển quân đội sang làm nhiệm vụ kinh tế thuần túy."
+            ],
+            ans: 1,
+            explain: "Bài 1 (Mục 2.1.2): Chúng thực hiện “phi chính trị hóa” quân đội, làm cho quân đội ta tách khỏi sự lãnh đạo của Đảng, mất bản chất giai cấp công nhân, phai nhạt mục tiêu, lý tưởng chiến đấu."
+          },
+          {
+            source: "Bài 1 • Mục 1.1.2",
+            q: "Trong hình thức bạo loạn chính trị, hành động nào được coi là đòn tấn công ban đầu, là “ngòi châm” cho toàn bộ cuộc bạo loạn?",
+            options: [
+              "Tấn công quân sự quy mô lớn vào biên giới.",
+              "Sử dụng vũ khí quân dụng đánh chiếm trụ sở trung ương ngay lập tức.",
+              "Lôi kéo, kích động, dụ dỗ, mua chuộc quần chúng nhân dân biểu tình, dương khẩu hiệu, bao vây công sở.",
+              "Thực hiện phong tỏa đường hàng hải quốc tế."
+            ],
+            ans: 2,
+            explain: "Bài 1 (Mục 1.1.2): Bạo loạn chính trị là lôi kéo, kích động, dụ dỗ, mua chuộc quần chúng nhân dân, tổ chức biểu tình dương cờ, hô khẩu hiệu, bao vây công sở — được coi là đòn tấn công ban đầu, ngòi châm cho toàn bộ cuộc bạo loạn."
+          },
+          {
+            source: "Bài 1 • Mục 1.1.2",
+            q: "Theo bài giảng, địa bàn có thể xảy ra bạo loạn lật đổ thường là những nơi nào?",
+            options: [
+              "Nơi an ninh chính trị không ổn định, cơ sở chính trị địa phương yếu kém.",
+              "Những nơi đời sống dân trí thấp hoặc nhạy cảm về chính trị.",
+              "Ở các trung tâm kinh tế, chính trị, văn hóa của đất nước.",
+              "Tất cả các phương án trên."
+            ],
+            ans: 3,
+            explain: "Bài 1 (Mục 1.1.2): Địa bàn có thể xảy ra bạo loạn thường là nơi an ninh chính trị không ổn định, cơ sở chính trị địa phương yếu kém, dân trí thấp, nhạy cảm về chính trị hoặc ở các trung tâm kinh tế, chính trị, văn hóa."
+          },
+          {
+            source: "Bài 1 • Mục 1.1.2",
+            q: "Về mối quan hệ giữa “Diễn biến hòa bình” (DBHB) và bạo loạn lật đổ (BLLĐ), khẳng định nào sau đây là ĐÚNG?",
+            options: [
+              "DBHB và BLLĐ đối lập hoàn toàn về mục tiêu và tách rời nhau.",
+              "DBHB là điều kiện, cơ sở thúc đẩy bạo loạn diễn ra nhanh hơn; ngược lại khi bạo loạn xảy ra lại tạo điều kiện thúc đẩy DBHB thuận lợi, mau đạt kết quả.",
+              "BLLĐ luôn diễn ra trước để tạo tiền đề cho DBHB hình thành.",
+              "Khi đã thực hiện thành công DBHB thì các thế lực thù địch tuyệt đối không bao giờ dùng BLLĐ."
+            ],
+            ans: 1,
+            explain: "Bài 1 (Mục 1.1.2): DBHB và BLLĐ thống nhất về mục tiêu lật đổ chế độ, giành chính quyền; DBHB là điều kiện, cơ sở thúc đẩy bạo loạn, và ngược lại."
+          },
+          {
+            source: "Bài 1 • Mục 3.2.2",
+            q: "Theo phương châm tiến hành phòng, chống chiến lược “Diễn biến hòa bình”, bạo loạn lật đổ của Đảng ta, cần kết hợp chặt chẽ giữa “xây” và “chống” như thế nào?",
+            options: [
+              "Lấy xây dựng vững mạnh là chính, chủ động, kiên quyết phòng chống là quan trọng.",
+              "Lấy đấu tranh chống phá làm chính, xây dựng nội bộ là phụ.",
+              "Chỉ tập trung xây dựng kinh tế, không cần chủ động phòng chống.",
+              "Lấy biện pháp quân sự làm chính, lấy tuyên truyền là quan trọng."
+            ],
+            ans: 0,
+            explain: "Bài 1 (Mục 3.2.2): Kết hợp chặt chẽ giữa xây và chống, lấy xây dựng vững mạnh là chính, chủ động, kiên quyết phòng chống là quan trọng."
+          },
+          {
+            source: "Bài 1 • Mục 3.2.2",
+            q: "Trong phương châm phòng, chống chiến lược “Diễn biến hòa bình”, yếu tố nào có ý nghĩa quyết định và yếu tố nào là thường xuyên, quan trọng?",
+            options: [
+              "Chống tác động từ bên ngoài có ý nghĩa quyết định; giữ vững bên trong là thường xuyên.",
+              "Đấu tranh ngoại giao có ý nghĩa quyết định; phát triển kinh tế là thường xuyên.",
+              "Giữ vững bên trong có ý nghĩa quyết định; làm thất bại tác động chuyển hóa từ bên ngoài là thường xuyên và quan trọng.",
+              "Hợp tác quốc tế có ý nghĩa quyết định; củng cố địa phương là thường xuyên."
+            ],
+            ans: 2,
+            explain: "Bài 1 (Mục 3.2.2): Kiên trì và tỉnh táo giữ vững bên trong, làm thất bại tác động chuyển hóa từ bên ngoài, coi giữ vững bên trong có ý nghĩa quyết định, đồng thời làm thất bại tác động chuyển hóa từ bên ngoài là thường xuyên và quan trọng."
+          },
+          {
+            source: "Bài 1 • Mục 3.1.1",
+            q: "Để giữ vững ổn định chính trị, tạo môi trường hòa bình ổn định đẩy mạnh CNH, HĐH đất nước, nhân tố nào được xác định là quyết định hàng đầu?",
+            options: [
+              "Mở rộng quan hệ quân sự với tất cả các nước lớn.",
+              "Tăng cường xây dựng Đảng và hệ thống chính trị trong sạch vững mạnh.",
+              "Tư nhân hóa toàn bộ các doanh nghiệp nhà nước.",
+              "Tăng cường kiểm soát hành chính ở khu vực biên giới."
+            ],
+            ans: 1,
+            explain: "Bài 1 (Mục 3.1.1): Tăng cường xây dựng Đảng và hệ thống chính trị trong sạch vững mạnh là nhân tố quyết định hàng đầu để giữ vững ổn định chính trị."
+          },
+          {
+            source: "Lọc sát link • Bài 1 (Mục 3.5)",
+            q: "Một trong các giải pháp phòng, chống chiến lược “Diễn biến hòa bình”, bạo loạn lật đổ trong giai đoạn hiện nay được nêu trong bài giảng là:",
+            options: [
+              "Chăm lo xây dựng lực lượng vũ trang ở địa phương vững mạnh.",
+              "Chỉ xây dựng quân đội chính quy cấp trung ương, giải thể dân quân tự vệ.",
+              "Tách công an khỏi lực lượng vũ trang nhân dân.",
+              "Hạn chế luyện tập các phương án xử lý tình huống."
+            ],
+            ans: 0,
+            explain: "Bài 1 (Mục 3.5): Giải pháp thứ 5 là “Chăm lo xây dựng lực lượng vũ trang ở địa phương vững mạnh” (dân quân tự vệ, dự bị động viên, công an ở cơ sở)."
+          },
+          {
+            source: "Bài 1 • Mục 3.1",
+            q: "Theo bài giảng, Luật Phòng, chống tham nhũng (sửa đổi) thông qua tháng 11/2018 gồm bao nhiêu chương, điều và hướng tới cơ chế “4 không” nào?",
+            options: [
+              "8 chương, 86 điều; “không cần, không muốn, không dám, không thể”.",
+              "10 chương, 90 điều; “không vùng cấm, không ngoại lệ, không khoan nhượng, không né tránh”.",
+              "12 chương, 96 điều; “không thể, không biết, không muốn, không làm”.",
+              "10 chương, 96 điều; “không thể, không dám, không muốn, không cần” tham nhũng."
+            ],
+            ans: 3,
+            explain: "Bài 1 (Mục 3.1): Tháng 11/2018, Quốc hội thông qua Luật Phòng, chống tham nhũng (sửa đổi) gồm 10 chương với 96 điều, bảo đảm “không thể”, “không dám”, “không muốn”, “không cần” tham nhũng."
+          },
+          {
+            source: "Bài 1 • Mục 3.2.2",
+            q: "Theo phương châm tiến hành phòng, chống “DBHB”, đối với những người có ý kiến khác hoặc trái với quan điểm, đường lối của Đảng nhưng không phải phần tử ngoan cố, hiếu chiến, ta cần xử lý như thế nào?",
+            options: [
+              "Cô lập hoàn toàn và áp dụng ngay biện pháp cưỡng chế hành chính.",
+              "Thuyết phục, cảm hóa họ về phía ta, không “đẩy” họ trở thành lực lượng đối lập.",
+              "Bỏ mặc để họ tự nhận thức mà không cần đối thoại.",
+              "Truy cứu trách nhiệm hình sự trong mọi trường hợp."
+            ],
+            ans: 1,
+            explain: "Bài 1 (Mục 3.2.2): Kiên định các nguyên tắc chiến lược, vận dụng linh hoạt sách lược, phân hóa cô lập phần tử ngoan cố; thuyết phục, cảm hóa những người có ý kiến khác hoặc trái quan điểm về phía ta, không “đẩy” họ trở thành lực lượng đối lập."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Đề 3: Chuyên đề Bài 2 — Dân tộc & Tôn giáo",
+        subtitle: "Vấn đề dân tộc, tôn giáo & đấu tranh chống địch lợi dụng",
+        questions: [
+          {
+            source: "Lọc sát link • Bài 2 (Mục 2.1.1)",
+            q: "Theo quan điểm của chủ nghĩa Mác – Lênin, tôn giáo là một hình thái ý thức xã hội, phản ánh hiện thực khách quan theo:",
+            options: [
+              "Trào lưu xã hội, phù hợp với tư tưởng, tình cảm, niềm tin của con người.",
+              "Quy luật phát triển khách quan của đời sống xã hội.",
+              "Quan niệm hoang đường, ảo tưởng phù hợp với tâm lý, hành vi của con người.",
+              "Chuẩn mực đạo đức, lối sống truyền thống của dân tộc."
+            ],
+            ans: 2,
+            explain: "Bài 2 (Mục 2.1.1): Trong hệ thống học thuật Mác – Lênin, tôn giáo là một hình thái ý thức xã hội, phản ánh hiện thực khách quan theo quan niệm hoang đường, ảo tưởng phù hợp với tâm lý, hành vi của con người."
+          },
+          {
+            source: "Lọc sát link • Bài 2 (Mục 1.2.1)",
+            q: "Một trong những đặc điểm của các dân tộc ở Việt Nam hiện nay là:",
+            options: [
+              "Các dân tộc thiểu số cư trú tập trung hoàn toàn ở các đô thị lớn.",
+              "Các dân tộc ở nước ta có quy mô dân số và trình độ phát triển không đều.",
+              "Các dân tộc ở nước ta có quy mô dân số bằng nhau.",
+              "Việt Nam là quốc gia có 53 dân tộc cùng sinh sống."
+            ],
+            ans: 1,
+            explain: "Bài 2 (Mục 1.2.1): Việt Nam có 54 dân tộc, trong đó các dân tộc có quy mô dân số và trình độ phát triển không đều."
+          },
+          {
+            source: "Lọc sát link • Bài 2 (Mục 3.1)",
+            q: "Một trong những âm mưu lợi dụng vấn đề dân tộc, tôn giáo của các thế lực thù địch chống phá cách mạng Việt Nam là:",
+            options: [
+              "Thúc đẩy hợp tác đầu tư nước ngoài vào vùng đồng bào dân tộc thiểu số.",
+              "Tuyên truyền nâng cao dân trí cho đồng bào vùng cao.",
+              "Tạo dựng các tổ chức phản động trong các dân tộc thiểu số và các tôn giáo.",
+              "Khuyến khích đồng bào tham gia bảo vệ biên giới quốc gia."
+            ],
+            ans: 2,
+            explain: "Bài 2 (Mục 3.1): Địch tạo dựng các tổ chức phản động trong các dân tộc thiểu số, các tôn giáo (như Giáo hội Phật giáo thống nhất, Hội thánh Tin lành Đề Ga, Nhà nước Đề Ga độc lập, Mặt trận giải phóng Khơme Crôm, Mặt trận Chămpa...)."
+          },
+          {
+            source: "Lọc sát link • Bài 2 (Mục 3.3)",
+            q: "Một trong các giải pháp đấu tranh phòng, chống sự lợi dụng vấn đề dân tộc, tôn giáo chống phá cách mạng Việt Nam là thực hiện tốt chính sách nào về công tác cán bộ?",
+            options: [
+              "Chỉ tuyển dụng cán bộ người dân tộc Kinh công tác lâu dài ở miền núi.",
+              "Thực hiện tốt chính sách đào tạo, bồi dưỡng cán bộ người dân tộc thiểu số, người có tôn giáo.",
+              "Giao toàn bộ chức năng quản lý hành chính cho các tổ chức tôn giáo.",
+              "Không bố trí người có tôn giáo tham gia các tổ chức chính trị – xã hội."
+            ],
+            ans: 1,
+            explain: "Bài 2 (Mục 3.3): Thực hiện tốt chính sách đào tạo bồi dưỡng cán bộ người dân tộc thiểu số, người có tôn giáo; phát huy vai trò của cả hệ thống chính trị và người có uy tín."
+          },
+          {
+            source: "Lọc sát link • Bài 2 (Tìm câu sai)",
+            q: "Tìm câu trả lời SAI: Tình hình tôn giáo ở Việt Nam trong những năm gần đây là:",
+            options: [
+              "Các tôn giáo đẩy mạnh hoạt động mở rộng tổ chức, phát huy ảnh hưởng trong đời sống tinh thần xã hội.",
+              "Vẫn còn có những tôn giáo hoạt động xen lẫn mê tín dị đoan, hoạt động tà giáo.",
+              "Vẫn còn tiềm ẩn nhân tố mất ổn định, còn chức sắc, tín đồ mang tư tưởng cực đoan, chống đối.",
+              "Mọi tổ chức tôn giáo ở Việt Nam đều cấu kết với các thế lực thù địch để chống phá Nhà nước."
+            ],
+            ans: 3,
+            explain: "Bài 2 (Mục 2.5.1): Phần lớn đồng bào và các tổ chức tôn giáo hợp pháp sống “tốt đời, đẹp đạo”, đóng góp xây dựng đất nước; chỉ có một số phần tử cực đoan, đội lốt tôn giáo bị thế lực thù địch lợi dụng chống phá."
+          },
+          {
+            source: "Bài 2 • Mục 1.1.3",
+            q: "Theo quan điểm của chủ nghĩa Mác – Lênin, vì sao vấn đề dân tộc còn tồn tại lâu dài?",
+            options: [
+              "Do sự khác biệt về dân số, trình độ phát triển KT–XH, lợi ích, ngôn ngữ, văn hóa, tâm lý và tàn dư tư tưởng dân tộc lớn, dân tộc hẹp hòi...",
+              "Do các quốc gia trên thế giới không có nhu cầu giao lưu hợp tác với nhau.",
+              "Do toàn cầu hóa làm biến mất hoàn toàn mọi ngôn ngữ và bản sắc dân tộc.",
+              "Do vấn đề dân tộc hoàn toàn không liên quan đến vấn đề giai cấp."
+            ],
+            ans: 0,
+            explain: "Bài 2 (Mục 1.1.3): Vấn đề dân tộc tồn tại lâu dài do dân số và trình độ KT-XH không đều, khác biệt về lợi ích, ngôn ngữ, văn hóa, tâm lý, tàn dư tư tưởng dân tộc lớn/hẹp hòi/tự ti và sự kích động chia rẽ của thế lực phản động."
+          },
+          {
+            source: "Bài 2 • Mục 1.1.3",
+            q: "Ba nội dung cơ bản trong Cương lĩnh giải quyết vấn đề dân tộc của V.I. Lênin là gì?",
+            options: [
+              "Các dân tộc đoàn kết; tương trợ; cùng phát triển kinh tế.",
+              "Các dân tộc hoàn toàn bình đẳng; các dân tộc được quyền tự quyết; liên hiệp công nhân tất cả các dân tộc.",
+              "Tự do tín ngưỡng; bình đẳng trước pháp luật; giữ gìn bản sắc văn hóa.",
+              "Xóa bỏ biên giới quốc gia; liên hiệp các dân tộc; thống nhất một ngôn ngữ chung."
+            ],
+            ans: 1,
+            explain: "Bài 2 (Mục 1.1.3): Quan điểm của V.I. Lênin gồm: Các dân tộc hoàn toàn bình đẳng, các dân tộc được quyền tự quyết, liên hiệp giai cấp công nhân tất cả các dân tộc."
+          },
+          {
+            source: "Bài 2 • Mục 1.1.3",
+            q: "Trong Cương lĩnh dân tộc của V.I. Lênin, quyền nào là quyền thiêng liêng và là cơ sở để thực hiện quyền dân tộc tự quyết?",
+            options: [
+              "Quyền tự do cư trú và di dân quốc tế.",
+              "Quyền tự do phân lập thành quốc gia riêng trong mọi hoàn cảnh.",
+              "Quyền bình đẳng giữa các dân tộc.",
+              "Quyền ưu tiên phát triển đối với các dân tộc có quy mô dân số lớn."
+            ],
+            ans: 2,
+            explain: "Bài 2 (Mục 1.1.3): Quyền bình đẳng dân tộc là quyền thiêng liêng, là cơ sở để thực hiện quyền dân tộc tự quyết, xây dựng quan hệ hữu nghị hợp tác giữa các dân tộc."
+          },
+          {
+            source: "Bài 2 • Mục 1.2.1",
+            q: "Địa bàn cư trú chủ yếu của các dân tộc thiểu số ở Việt Nam có đặc điểm như thế nào?",
+            options: [
+              "Cư trú tập trung biệt lập tại một vài tỉnh đồng bằng duyên hải.",
+              "Cư trú phân tán và xen kẽ trên địa bàn rộng lớn, chủ yếu là miền núi, biên giới và hải đảo.",
+              "Chỉ tập trung tại các thành phố trực thuộc trung ương.",
+              "Sống tách biệt hoàn toàn, không giao lưu với dân tộc đa số."
+            ],
+            ans: 1,
+            explain: "Bài 2 (Mục 1.2.1): Các dân tộc thiểu số ở Việt Nam cư trú phân tán và xen kẽ trên địa bàn rộng lớn, chủ yếu là miền núi, biên giới và hải đảo."
+          },
+          {
+            source: "Bài 2 • Mục 1.2.2",
+            q: "Trong giải quyết vấn đề dân tộc hiện nay, Đảng và Nhà nước ta kiên quyết chống các biểu hiện tư tưởng sai trái nào?",
+            options: [
+              "Tư tưởng dân tộc lớn, dân tộc hẹp hòi, kỳ thị, chia rẽ dân tộc.",
+              "Tư tưởng bảo tồn tiếng nói và chữ viết của đồng bào dân tộc thiểu số.",
+              "Tư tưởng tôn trọng phong tục tập quán tốt đẹp của từng dân tộc.",
+              "Tư tưởng ưu tiên đầu tư xóa đói giảm nghèo ở vùng đặc biệt khó khăn."
+            ],
+            ans: 0,
+            explain: "Bài 2 (Mục 1.2.2): Đảng và Nhà nước tập trung chống tư tưởng dân tộc lớn, dân tộc hẹp hòi, kỳ thị, chia rẽ dân tộc, lợi dụng vấn đề dân tộc để chống phá cách mạng."
+          },
+          {
+            source: "Bài 2 • Mục 2.1.1",
+            q: "Theo khoản 5 Điều 2 Luật Tín ngưỡng, tôn giáo hiện hành được trích dẫn trong bài giảng, một tôn giáo gồm cấu trúc chặt chẽ với 5 yếu tố nào?",
+            options: [
+              "Đối tượng tôn thờ, giáo lý, giáo luật, lễ nghi và tổ chức.",
+              "Giáo chủ, nhà thờ, kinh sách, tín đồ và tài sản.",
+              "Niềm tin tâm linh, phong tục, hương ước, lễ hội và người đứng đầu.",
+              "Đức tin, đạo đức, pháp luật, lễ nghi và cơ sở vật chất."
+            ],
+            ans: 0,
+            explain: "Bài 2 (Mục 2.1.1): Theo khoản 5 Điều 2 Luật Tín ngưỡng, tôn giáo: “Tôn giáo là niềm tin của con người tồn tại với hệ thống quan niệm và hoạt động bao gồm đối tượng tôn thờ, giáo lý, giáo luật, lễ nghi và tổ chức.”"
+          },
+          {
+            source: "Bài 2 • Mục 2.1.2",
+            q: "Khi phân biệt tôn giáo với mê tín dị đoan, thái độ xử lý đúng đắn đối với mê tín dị đoan theo bài giảng là gì?",
+            options: [
+              "Tôn trọng và bảo hộ như hoạt động tôn giáo hợp pháp.",
+              "Đây là hiện tượng xã hội tiêu cực, phải kiên quyết bài trừ nhằm làm lành mạnh hóa đời sống tinh thần xã hội.",
+              "Khuyến khích duy trì vì gắn với nhu cầu tâm linh của một bộ phận dân cư.",
+              "Chỉ hạn chế ở khu vực thành thị, không áp dụng ở nông thôn."
+            ],
+            ans: 1,
+            explain: "Bài 2 (Mục 2.1.2): Mê tín dị đoan là hiện tượng cuồng vọng đến mức mê muội, trái lẽ phải và đạo đức, gây hậu quả tiêu cực — phải kiên quyết bài trừ."
+          },
+          {
+            source: "Bài 2 • Mục 2.2",
+            q: "Tôn giáo có những nguồn gốc nảy sinh nào theo học thuyết Mác – Lênin?",
+            options: [
+              "Nguồn gốc kinh tế – xã hội; nguồn gốc nhận thức; nguồn gốc tâm lý.",
+              "Nguồn gốc văn hóa; nguồn gốc địa lý; nguồn gốc chính trị.",
+              "Nguồn gốc lịch sử; nguồn gốc quần chúng; nguồn gốc pháp lý.",
+              "Nguồn gốc tự nhiên; nguồn gốc giai cấp; nguồn gốc ngoại giao."
+            ],
+            ans: 0,
+            explain: "Bài 2 (Mục 2.2): Ba nguồn gốc của tôn giáo là: (1) Nguồn gốc kinh tế, xã hội; (2) Nguồn gốc nhận thức; (3) Nguồn gốc tâm lý."
+          },
+          {
+            source: "Bài 2 • Mục 2.3.3",
+            q: "Tính chất nào của tôn giáo chỉ xuất hiện khi xã hội đã phân chia giai cấp và bị giai cấp thống trị lợi dụng làm công cụ áp bức, mê hoặc quần chúng?",
+            options: [
+              "Tính lịch sử.",
+              "Tính quần chúng.",
+              "Tính chính trị.",
+              "Tính truyền thống."
+            ],
+            ans: 2,
+            explain: "Bài 2 (Mục 2.3.3): Tính chính trị của tôn giáo xuất hiện khi xã hội đã phân chia giai cấp; giai cấp thống trị lợi dụng tôn giáo làm công cụ hỗ trợ áp bức bóc lột và mê hoặc quần chúng."
+          },
+          {
+            source: "Bài 2 • Mục 2.4.2",
+            q: "Khi giải quyết vấn đề tôn giáo trong cách mạng XHCN, nguyên tắc đầu tiên “gắn liền với quá trình cải tạo xã hội cũ, xây dựng xã hội mới – XHCN” đòi hỏi điều gì?",
+            options: [
+              "Sử dụng mệnh lệnh hành chính cưỡng chế để nhanh chóng xóa bỏ tôn giáo.",
+              "Từng bước giải quyết nguồn gốc tự nhiên và xã hội của tôn giáo bằng xây dựng xã hội không còn áp bức, bất công, nghèo đói, dốt nát; tuyệt đối không dùng mệnh lệnh hành chính cưỡng chế xóa bỏ tôn giáo.",
+              "Cấm hoàn toàn việc truyền đạo và đóng cửa các cơ sở thờ tự.",
+              "Tách biệt hoàn toàn vấn đề tôn giáo khỏi sự phát triển kinh tế – xã hội."
+            ],
+            ans: 1,
+            explain: "Bài 2 (Mục 2.4.2): Chỉ có thể giải phóng quần chúng khỏi ảnh hưởng tiêu cực của tôn giáo bằng cải tạo XH cũ, xây dựng XH mới; tuyệt đối không được sử dụng mệnh lệnh hành chính cưỡng chế để tuyên truyền, xóa bỏ tôn giáo."
+          },
+          {
+            source: "Bài 2 • Mục 2.4.2",
+            q: "Quan điểm lịch sử cụ thể khi giải quyết vấn đề tôn giáo yêu cầu điều gì?",
+            options: [
+              "Áp dụng một khuôn mẫu cứng nhắc cho mọi tôn giáo ở mọi thời kỳ.",
+              "Tránh giáo điều máy móc, rập khuôn cứng nhắc; hoạt động tôn giáo đúng pháp luật được tôn trọng, ích nước lợi dân được khuyến khích, trái pháp luật bị xử lý.",
+              "Chỉ công nhận các tôn giáo ngoại nhập, hạn chế tôn giáo nội sinh.",
+              "Không phân biệt giữa hoạt động tôn giáo đúng pháp luật và hoạt động lợi dụng tôn giáo."
+            ],
+            ans: 1,
+            explain: "Bài 2 (Mục 2.4.2): Tôn giáo có tính lịch sử nên vai trò thay đổi theo tồn tại xã hội; cần tránh giáo điều máy móc, rập khuôn cứng nhắc."
+          },
+          {
+            source: "Bài 2 • Mục 2.5.1 (Cập nhật mới)",
+            q: "Theo số liệu cập nhật trong bài giảng, tình hình tôn giáo ở Việt Nam hiện nay có bao nhiêu tôn giáo được Nhà nước công nhận, với bao nhiêu tổ chức và khoảng bao nhiêu tín đồ?",
+            options: [
+              "16 tôn giáo được công nhận, 43 tổ chức và khoảng 27 triệu tín đồ (trong đó 6 tôn giáo lớn gần 20 triệu).",
+              "6 tôn giáo được công nhận, 16 tổ chức và khoảng 10 triệu tín đồ.",
+              "12 tôn giáo được công nhận, 30 tổ chức và khoảng 20 triệu tín đồ.",
+              "20 tôn giáo được công nhận, 54 tổ chức và khoảng 40 triệu tín đồ."
+            ],
+            ans: 0,
+            explain: "Bài 2 (Mục 2.5.1): Việt Nam hiện nay có 16 tôn giáo được Nhà nước công nhận với 43 tổ chức và khoảng 27 triệu tín đồ; trong đó 6 tôn giáo lớn (Phật giáo, Công giáo, Tin lành, Hồi giáo, Hòa Hảo, Cao Đài) gần 20 triệu tín đồ."
+          },
+          {
+            source: "Bài 2 • Mục 2.5.2",
+            q: "Đảng và Nhà nước ta luôn động viên, giúp đỡ đồng bào theo đạo và các chức sắc tôn giáo thực hiện phương châm sống nào?",
+            options: [
+              "“Thoát ly chính trị, sống vì đạo”.",
+              "“Sống tốt đời, đẹp đạo”.",
+              "“Tôn giáo đứng trên pháp luật”.",
+              "“Độc lập tôn giáo với dân tộc”."
+            ],
+            ans: 1,
+            explain: "Bài 2 (Mục 2.5.2): Làm tốt công tác vận động quần chúng, động viên đồng bào theo đạo và chức sắc tôn giáo sống “tốt đời, đẹp đạo”."
+          },
+          {
+            source: "Bài 2 • Mục 3.1 & 3.2",
+            q: "Trong phương châm chiến lược “Diễn biến hòa bình” chống phá Việt Nam hiện nay, các thế lực thù địch coi yếu tố nào là “ngòi nổ” (và từng gây ra các vụ bạo loạn điển hình ở Tây Nguyên năm 2001, 2004)?",
+            options: [
+              "Vấn đề chính trị – tư tưởng.",
+              "Vấn đề kinh tế – thương mại.",
+              "Vấn đề tôn giáo – dân tộc.",
+              "Vấn đề ngoại giao đa phương."
+            ],
+            ans: 2,
+            explain: "Bài 2 (Mục 3.1 & 3.2): Phương châm của địch là lấy chính trị, tư tưởng làm hàng đầu; kinh tế là mũi nhọn; ngoại giao làm hậu thuẫn; tôn giáo – dân tộc làm ngòi nổ (điển hình vụ bạo loạn Tây Nguyên 2001, 2004)."
+          },
+          {
+            source: "Bài 2 • Mục 3.3",
+            q: "Theo tư tưởng Hồ Chí Minh được nêu trong bài giảng, xây dựng khối đại đoàn kết toàn dân tộc phải dựa trên nền tảng nào và giải quyết điểm nóng tôn giáo – dân tộc theo nguyên tắc xử lý nào?",
+            options: [
+              "Nền tảng liên minh công – nông – trí dưới sự lãnh đạo của Đảng; xử lý nghiêm minh kẻ cầm đầu ngoan cố, đồng thời kiên trì thuyết phục người nhẹ dạ cả tin và khoan hồng với người ăn năn hối cải.",
+              "Nền tảng các tổ chức tôn giáo quốc tế; xử lý hình sự tất cả những người bị lôi kéo tham gia.",
+              "Nền tảng riêng của giai cấp công nhân; giải quyết hoàn toàn bằng biện pháp quân sự.",
+              "Nền tảng các tổ chức phi chính phủ; nhượng bộ các yêu sách ly khai để giữ ổn định."
+            ],
+            ans: 0,
+            explain: "Bài 2 (Mục 3.3): Đại đoàn kết dựa trên nền tảng khối liên minh công – nông – trí dưới sự lãnh đạo của Đảng; kịp thời giải quyết điểm nóng, xử lý nghiêm kẻ cầm đầu ngoan cố, kiên trì thuyết phục người nhẹ dạ cả tin và khoan hồng người hối cải."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Đề 4: Chuyên đề Bài 3 — Bảo vệ môi trường",
+        subtitle: "Phòng, chống vi phạm pháp luật về bảo vệ môi trường",
+        questions: [
+          {
+            source: "Bài 3 • Mục 1.1a",
+            q: "Theo khái niệm trong bài giảng, những yếu tố nào sau đây thuộc nhóm yếu tố vật chất nhân tạo cấu thành môi trường?",
+            options: [
+              "Không khí, đất, nước, hệ sinh thái.",
+              "Núi, rừng, sông, hồ, biển và cảnh quan thiên nhiên.",
+              "Khu dân cư, khu sản xuất, di tích lịch sử.",
+              "Ánh sáng, âm thanh tự nhiên và tài nguyên khoáng sản."
+            ],
+            ans: 2,
+            explain: "Bài 3 (Mục 1.1a): Không khí, đất, nước, hệ sinh thái, cảnh quan thiên nhiên là yếu tố tự nhiên; khu dân cư, khu sản xuất, di tích lịch sử là yếu tố vật chất nhân tạo (do con người tạo ra)."
+          },
+          {
+            source: "Bài 3 • Mục 1.1a",
+            q: "Khái niệm “An ninh môi trường” được bài giảng định nghĩa là:",
+            options: [
+              "Việc bảo đảm không có tác động lớn của môi trường đến sự ổn định chính trị, xã hội và phát triển bền vững của quốc gia.",
+              "Việc cấm hoàn toàn mọi hoạt động khai thác tài nguyên thiên nhiên.",
+              "Việc xử lý hình sự tất cả các hành vi xả thải của doanh nghiệp.",
+              "Hoạt động riêng của lực lượng Cảnh sát môi trường tại các khu công nghiệp."
+            ],
+            ans: 0,
+            explain: "Bài 3 (Mục 1.1a): An ninh môi trường là việc bảo đảm không có tác động lớn của môi trường đến sự ổn định chính trị, xã hội và phát triển bền vững của quốc gia."
+          },
+          {
+            source: "Bài 3 • Mục 1.1a",
+            q: "Hoạt động bảo vệ môi trường ở nước ta được thực hiện theo phương châm lấy yếu tố nào làm nguyên tắc chủ đạo?",
+            options: [
+              "Khắc phục và đền bù thiệt hại sau sự cố.",
+              "Phòng ngừa và ngăn chặn.",
+              "Truy cứu trách nhiệm hình sự triệt để.",
+              "Tạm dừng tăng trưởng kinh tế."
+            ],
+            ans: 1,
+            explain: "Bài 3 (Mục 1.1a): Bảo vệ môi trường thực hiện với phương châm lấy phòng ngừa và ngăn chặn làm nguyên tắc chủ đạo, kết hợp xử lý ô nhiễm, cải thiện môi trường..."
+          },
+          {
+            source: "Bài 3 • Mục 1.1a",
+            q: "Cơ sở pháp lý trực tiếp để xác định có hành vi vi phạm pháp luật về môi trường hay không và làm căn cứ xử lý hành chính hoặc truy cứu trách nhiệm hình sự là gì?",
+            options: [
+              "Các hương ước, quy ước của cộng đồng dân cư.",
+              "Hệ thống các quy chuẩn môi trường, tiêu chuẩn môi trường do cơ quan nhà nước có thẩm quyền ban hành.",
+              "Cam kết tự nguyện giữa các doanh nghiệp với nhau.",
+              "Báo cáo tài chính hằng năm của doanh nghiệp."
+            ],
+            ans: 1,
+            explain: "Bài 3 (Mục 1.1a): Các quy chuẩn môi trường, tiêu chuẩn môi trường là cơ sở pháp lý cho việc xác định có vi phạm pháp luật về môi trường hay không, đồng thời là cơ sở truy cứu TNHS hoặc xử phạt VPHC."
+          },
+          {
+            source: "Bài 3 • Mục 1.1b",
+            q: "Nghị định nào của Chính phủ (ban hành ngày 07/7/2022) quy định về xử phạt vi phạm hành chính trong lĩnh vực bảo vệ môi trường?",
+            options: [
+              "Nghị định số 19/2015/NĐ-CP.",
+              "Nghị định số 40/2019/NĐ-CP.",
+              "Nghị định số 45/2022/NĐ-CP.",
+              "Nghị định số 168/2024/NĐ-CP."
+            ],
+            ans: 2,
+            explain: "Bài 3 (Mục 1.1b & 1.2b): Nghị định số 45/2022/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính trong lĩnh vực bảo vệ môi trường."
+          },
+          {
+            source: "Bài 3 • Mục 1.1b",
+            q: "Trách nhiệm pháp lý nào trong bảo vệ môi trường mang tính tài sản, được áp dụng nhằm bù đắp tổn thất về vật chất, tinh thần cho người bị hại?",
+            options: [
+              "Trách nhiệm kỷ luật nội bộ.",
+              "Xử lý vi phạm hành chính.",
+              "Trách nhiệm hình sự.",
+              "Xử lý trách nhiệm dân sự."
+            ],
+            ans: 3,
+            explain: "Bài 3 (Mục 1.1b): Xử lý trách nhiệm dân sự trong BVMT là trách nhiệm pháp lý mang tính tài sản, áp dụng đối với người vi phạm pháp luật dân sự nhằm bù đắp tổn thất về vật chất, tinh thần cho người bị hại."
+          },
+          {
+            source: "Bài 3 • Mục 1.2b",
+            q: "Trong mặt khách quan của tội phạm về môi trường, các tội danh: Tội hủy hoại nguồn lợi thủy sản (Điều 242), Tội hủy hoại rừng (Điều 243), Tội vi phạm quy định về bảo vệ động vật nguy cấp, quý, hiếm (Điều 244) thuộc nhóm hành vi nào?",
+            options: [
+              "Nhóm các hành vi gây ô nhiễm môi trường.",
+              "Nhóm các hành vi hủy hoại tài nguyên, môi trường.",
+              "Nhóm các hành vi làm lây lan dịch bệnh nguy hiểm.",
+              "Nhóm các hành vi cản trở thanh tra, kiểm tra."
+            ],
+            ans: 1,
+            explain: "Bài 3 (Mục 1.2b): Mặt khách quan gồm 3 nhóm hành vi: (1) Gây ô nhiễm môi trường (Đ235, 236, 237, 239); (2) Hủy hoại tài nguyên, môi trường (Đ238, 242, 243, 244, 245, 246); (3) Làm lây lan dịch bệnh nguy hiểm (Đ240, 241)."
+          },
+          {
+            source: "Bài 3 • Mục 1.2b",
+            q: "Theo Bộ luật Hình sự, nhóm các hành vi làm lây lan dịch bệnh truyền nhiễm nguy hiểm cho người và cho động vật, thực vật được quy định tại những điều nào?",
+            options: [
+              "Điều 235 và Điều 236.",
+              "Điều 237 và Điều 238.",
+              "Điều 240 và Điều 241.",
+              "Điều 245 và Điều 246."
+            ],
+            ans: 2,
+            explain: "Bài 3 (Mục 1.2b): Nhóm các hành vi làm lây lan dịch bệnh nguy hiểm được quy định tại Điều 240 (cho người) và Điều 241 (cho động vật, thực vật)."
+          },
+          {
+            source: "Bài 3 • Mục 1.2b (Tìm câu sai)",
+            q: "Tìm nhận định SAI về các điều kiện để một pháp nhân thương mại phải chịu trách nhiệm hình sự về tội phạm môi trường:",
+            options: [
+              "Hành vi phạm tội được thực hiện nhân danh pháp nhân thương mại.",
+              "Hành vi phạm tội được thực hiện vì lợi ích của pháp nhân thương mại.",
+              "Hành vi phạm tội được thực hiện có sự chỉ đạo, điều hành hoặc chấp thuận của pháp nhân thương mại.",
+              "Pháp nhân thương mại vẫn phải chịu trách nhiệm hình sự ngay cả khi đã hết thời hiệu truy cứu trách nhiệm hình sự."
+            ],
+            ans: 3,
+            explain: "Bài 3 (Mục 1.2b): Một trong 4 điều kiện bắt buộc để pháp nhân thương mại chịu TNHS là “chưa hết thời hiệu truy cứu trách nhiệm hình sự quy định tại Bộ luật Hình sự”."
+          },
+          {
+            source: "Bài 3 • Mục 1.2b",
+            q: "Sự khác biệt cơ bản về tổ chức chịu xử phạt vi phạm hành chính về môi trường (theo Nghị định 45/2022/NĐ-CP) đòi hỏi tổ chức vi phạm phải có điều kiện gì?",
+            options: [
+              "Phải có tư cách pháp nhân (thành lập hợp pháp, cơ cấu chặt chẽ, tài sản độc lập, tự chịu trách nhiệm bằng tài sản độc lập...).",
+              "Chỉ cần là một nhóm cá nhân tập hợp tự phát không có tài sản riêng.",
+              "Phải là doanh nghiệp có vốn đầu tư nước ngoài 100%.",
+              "Phải có ít nhất 100 lao động chính thức."
+            ],
+            ans: 0,
+            explain: "Bài 3 (Mục 1.2b): Đối với tổ chức vi phạm hành chính về môi trường phải có tư cách pháp nhân (thành lập hợp pháp, có cơ cấu chặt chẽ, có tài sản độc lập và tự chịu trách nhiệm bằng tài sản độc lập đó...)."
+          },
+          {
+            source: "Bài 3 • Mục 1.3a",
+            q: "Đâu là nguyên nhân, điều kiện KHÁCH QUAN làm nảy sinh tình trạng vi phạm pháp luật về bảo vệ môi trường được nêu trong bài giảng?",
+            options: [
+              "Lực lượng trực tiếp phòng, chống còn thiếu biên chế và yếu năng lực nghiệp vụ.",
+              "Sự phát triển “quá nhanh” và “nóng” của kinh tế – xã hội không tính đến yếu tố bảo vệ môi trường, cùng sự thiếu đồng bộ, chồng chéo trong quản lý và văn bản pháp luật.",
+              "Đối tượng vi phạm có ý thức coi thường pháp luật và sống thiếu kỷ cương.",
+              "Công tác phối hợp giữa các lực lượng phòng, chống chưa thường xuyên."
+            ],
+            ans: 1,
+            explain: "Bài 3 (Mục 1.3a & 1.3b): Phát triển nóng không tính đến BVMT, áp lực tăng trưởng KT, quản lý nhà nước chồng chéo, văn bản pháp luật thiếu đồng bộ là nguyên nhân KHÁCH QUAN; các yếu tố A, C, D thuộc nguyên nhân CHỦ QUAN."
+          },
+          {
+            source: "Bài 3 • Mục 1.3b",
+            q: "Vì sao một số hành vi vi phạm hành chính về môi trường ngay từ ban đầu không được giải quyết triệt để đã dẫn tới trở thành tội phạm (theo phân tích nguyên nhân chủ quan)?",
+            options: [
+              "Do thiếu sót trong công tác quản lý địa bàn, đối tượng của lực lượng trực tiếp phòng, chống còn thiếu biên chế, một số địa bàn còn bỏ trống.",
+              "Do pháp luật hình sự không quy định tội danh về môi trường.",
+              "Do tất cả các vụ việc đều thuộc thẩm quyền xử lý của Tòa án quốc tế.",
+              "Do doanh nghiệp không cần thực hiện đánh giá tác động môi trường."
+            ],
+            ans: 0,
+            explain: "Bài 3 (Mục 1.3b): Đội ngũ cán bộ trực tiếp đấu tranh còn thiếu, chưa đủ biên chế dẫn đến bỏ trống địa bàn, không kịp thời phát hiện, giải quyết triệt để VPHC ban đầu nên đã trở thành tội phạm."
+          },
+          {
+            source: "Bài 3 • Mục 2.1b",
+            q: "Biện pháp tiến hành phòng, chống vi phạm pháp luật về bảo vệ môi trường mang đặc điểm kết hợp hài hòa giữa hai nhóm biện pháp nào?",
+            options: [
+              "Biện pháp quân sự và biện pháp ngoại giao.",
+              "Biện pháp phòng ngừa (phòng ngừa xã hội và phòng ngừa nghiệp vụ của cơ quan chuyên môn) với các biện pháp điều tra, xử lý.",
+              "Biện pháp cảnh cáo và biện pháp tịch thu tài sản.",
+              "Biện pháp tự phát của quần chúng và biện pháp đóng cửa doanh nghiệp."
+            ],
+            ans: 1,
+            explain: "Bài 3 (Mục 2.1b): Triển khai đồng bộ, kết hợp hài hòa giữa các biện pháp phòng ngừa (phòng ngừa xã hội và phòng ngừa nghiệp vụ) với các biện pháp điều tra, xử lý đối với cả tội phạm và VPHC."
+          },
+          {
+            source: "Bài 3 • Mục 2.2a",
+            q: "Trong các nội dung phòng, chống vi phạm pháp luật về bảo vệ môi trường, đối với những vụ việc vi phạm hành chính về BVMT thì cơ quan nào tiến hành xử lý hành chính?",
+            options: [
+              "Duy nhất Bộ Tư pháp tiến hành xử phạt mọi vụ việc.",
+              "Tòa án nhân dân tối cao trực tiếp ra quyết định xử phạt hành chính.",
+              "Tùy theo cơ quan chuyên môn nào phát hiện (Công an, Thanh tra chuyên ngành, Quản lý thị trường, Hải quan, Kiểm lâm...) sẽ tiến hành xử lý hành chính theo thẩm quyền.",
+              "Ủy ban Mặt trận Tổ quốc các cấp ra quyết định xử phạt tiền."
+            ],
+            ans: 2,
+            explain: "Bài 3 (Mục 2.2a): Đối với VPHC về BVMT, tùy theo cơ quan chuyên môn nào phát hiện (Công an, Thanh tra chuyên ngành, Quản lý thị trường, Hải quan, Kiểm lâm...) sẽ tiến hành xử lý hành chính theo thẩm quyền."
+          },
+          {
+            source: "Bài 3 • Mục 2.2b",
+            q: "Trong 5 biện pháp phòng, chống chung về bảo vệ môi trường, biện pháp nào chủ yếu dùng các lợi ích vật chất để kích thích chủ thể bảo vệ môi trường và hạn chế lợi ích của chủ thể vi phạm?",
+            options: [
+              "Biện pháp tổ chức – hành chính.",
+              "Biện pháp kinh tế.",
+              "Biện pháp khoa học – công nghệ.",
+              "Biện pháp tuyên truyền, giáo dục."
+            ],
+            ans: 1,
+            explain: "Bài 3 (Mục 2.2b): Biện pháp kinh tế chủ yếu dùng các lợi ích vật chất để kích thích chủ thể thực hiện hoạt động có lợi cho môi trường và ngược lại xử lý, hạn chế lợi ích kinh tế của chủ thể vi phạm."
+          },
+          {
+            source: "Bài 3 • Mục 2.2b",
+            q: "Khi tổ chức vận động quần chúng tham gia phòng, chống tội phạm và bảo vệ môi trường ở cơ sở, bài giảng nhấn mạnh sử dụng vai trò của đối tượng nào để vận động và cảm hóa giáo dục?",
+            options: [
+              "Những người có uy tín trong dòng họ, thôn xóm, khu phố, già làng, trưởng bản...",
+              "Chỉ sử dụng lực lượng kiểm toán viên doanh nghiệp.",
+              "Các tổ chức phi chính phủ nước ngoài.",
+              "Chỉ giao cho các câu lạc bộ thể thao địa phương."
+            ],
+            ans: 0,
+            explain: "Bài 3 (Mục 2.2b): Sử dụng những người có uy tín trong dòng họ, thôn xóm, khu phố, già làng, trưởng bản... để vận động quần chúng và cảm hóa, giáo dục đối tượng vi phạm ở cơ sở."
+          },
+          {
+            source: "Bài 3 • Mục 2.3a",
+            q: "Cơ quan nào chịu trách nhiệm trước Chính phủ thực hiện quản lý Nhà nước về BVMT và có trách nhiệm ban hành hệ thống quy chuẩn kỹ thuật quốc gia làm tiêu chuẩn đánh giá, xác định môi trường?",
+            options: [
+              "Bộ Nông nghiệp và Môi trường.",
+              "Bộ Xây dựng.",
+              "Bộ Tài chính.",
+              "Bộ Tư pháp."
+            ],
+            ans: 0,
+            explain: "Bài 3 (Mục 2.3a): Bộ Nông nghiệp và Môi trường chịu trách nhiệm trước Chính phủ quản lý NN về BVMT và ban hành hệ thống quy chuẩn kỹ thuật quốc gia làm tiêu chuẩn đánh giá, xác định môi trường."
+          },
+          {
+            source: "Bài 3 • Mục 2.3a",
+            q: "Cơ quan nào trực tiếp chỉ đạo, hướng dẫn Tổng cục Hải quan kiểm tra, giám sát chặt chẽ các hoạt động nhập khẩu từ nước ngoài vào Việt Nam có biểu hiện vi phạm pháp luật về bảo vệ môi trường?",
+            options: [
+              "Bộ Y tế.",
+              "Bộ Xây dựng.",
+              "Bộ Tài chính.",
+              "Bộ Công an."
+            ],
+            ans: 2,
+            explain: "Bài 3 (Mục 2.3a): Bộ Tài chính trực tiếp chỉ đạo, hướng dẫn Tổng cục Hải quan kiểm tra, giám sát chặt chẽ các hoạt động nhập khẩu từ nước ngoài vào Việt Nam có biểu hiện VPPL về BVMT."
+          },
+          {
+            source: "Bài 3 • Mục 2.3a",
+            q: "Theo phân công nhiệm vụ trong bài giảng, Bộ Y tế và Bộ Xây dựng lần lượt trực tiếp chỉ đạo, hướng dẫn, kiểm tra công tác BVMT ở những lĩnh vực nào?",
+            options: [
+              "Bộ Y tế quản lý chất thải rắn xây dựng; Bộ Xây dựng quản lý chất thải y tế.",
+              "Bộ Y tế ban hành quy chế quản lý chất thải y tế và BVMT tại cơ sở y tế; Bộ Xây dựng quản lý BVMT đối với hoạt động xây dựng cơ bản và xử lý chất thải rắn trong phạm vi quản lý.",
+              "Bộ Y tế rà soát hệ thống pháp luật; Bộ Xây dựng chỉ đạo Hải quan.",
+              "Cả hai Bộ đều chỉ thực hiện nhiệm vụ điều tra, truy tố tội phạm."
+            ],
+            ans: 1,
+            explain: "Bài 3 (Mục 2.3a): Bộ Xây dựng quản lý hoạt động xây dựng cơ bản, xử lý chất thải rắn thuộc phạm vi; Bộ Y tế ban hành quy chế quản lý chất thải y tế, BVMT tại các cơ sở y tế."
+          },
+          {
+            source: "Bài 3 • Mục 2.4",
+            q: "Trong công tác phòng, chống vi phạm pháp luật về môi trường của nhà trường và sinh viên, nội dung nào sau đây KHÔNG đúng?",
+            options: [
+              "Nhà trường xây dựng các phong trào như “Vì môi trường xanh – sạch – đẹp”, “Phòng, chống rác thải nhựa”.",
+              "Nhà trường phối hợp với cơ quan chuyên môn như ngành Tài nguyên và Môi trường, Công an tổ chức tọa đàm, cuộc thi tìm hiểu.",
+              "Sinh viên sử dụng tiết kiệm, có hiệu quả các nguồn tài nguyên như nước, năng lượng.",
+              "Sinh viên chỉ cần học lý thuyết trên lớp, việc thu gom xử lý chất thải hay tố giác vi phạm hoàn toàn không thuộc trách nhiệm công dân."
+            ],
+            ans: 3,
+            explain: "Bài 3 (Mục 2.3a & 2.4): Công dân và sinh viên có trách nhiệm tham gia tích cực phong trào BVMT, sử dụng tiết kiệm tài nguyên, xây dựng văn hóa ứng xử với môi trường, chủ động phát hiện, tố giác hành vi VPPL về BVMT."
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Đề 5: Chuyên đề Bài 4 — An toàn giao thông",
+        subtitle: "Phòng, chống vi phạm pháp luật về BĐTT, ATGT",
+        questions: [
+          {
+            source: "Bài 4 • Phần Mở đầu",
+            q: "Theo số liệu của Ủy ban An toàn giao thông Quốc gia được nêu trong bài giảng, hằng năm trung bình mỗi ngày cả nước xảy ra khoảng bao nhiêu vụ tai nạn giao thông, làm bao nhiêu người thiệt mạng và bị thương?",
+            options: [
+              "Khoảng 32 vụ tai nạn giao thông với 21 người thiệt mạng, 19 người bị thương.",
+              "Khoảng 15 vụ tai nạn giao thông với 10 người thiệt mạng, 12 người bị thương.",
+              "Khoảng 50 vụ tai nạn giao thông với 35 người thiệt mạng, 40 người bị thương.",
+              "Khoảng 20 vụ tai nạn giao thông với 12 người thiệt mạng, 15 người bị thương."
+            ],
+            ans: 0,
+            explain: "Bài 4 (Mở đầu): Theo Ủy ban An toàn giao thông Quốc gia, hằng năm trung bình mỗi ngày cả nước có khoảng 32 vụ tai nạn giao thông với 21 người thiệt mạng, 19 người bị thương."
+          },
+          {
+            source: "Bài 4 • Mục 1.1.1 (Cập nhật mới)",
+            q: "Hai đạo luật chuyên ngành về giao thông đường bộ được Quốc hội ban hành năm 2024 và nêu trong bài giảng là:",
+            options: [
+              "Luật Giao thông đường bộ năm 2008 và Luật Đường sắt năm 2017.",
+              "Luật Đường bộ (số 35/2024) và Luật Trật tự giao thông đường bộ (số 36/2024).",
+              "Luật An toàn giao thông (số 40/2024) và Luật Vận tải đường bộ (số 41/2024).",
+              "Luật Đường bộ (số 12/2017) và Luật Xử lý vi phạm hành chính (số 15/2012)."
+            ],
+            ans: 1,
+            explain: "Bài 4 (Mục VI & 1.1.1): Hai đạo luật do Quốc hội ban hành năm 2024 là Luật Đường bộ (số 35/2024) và Luật Trật tự giao thông đường bộ (số 36/2024)."
+          },
+          {
+            source: "Bài 4 • Mục 1.1.1 (Cập nhật mới)",
+            q: "Nghị định nào của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Trật tự, an toàn giao thông đường bộ năm 2024?",
+            options: [
+              "Nghị định số 151/2024/NĐ-CP.",
+              "Nghị định số 81/2026/NĐ-CP.",
+              "Nghị định số 45/2022/NĐ-CP.",
+              "Nghị định số 91/2020/NĐ-CP."
+            ],
+            ans: 0,
+            explain: "Bài 4 (Mục 1.1.1): Nghị định 151/2024/NĐ-CP quy định chi tiết một số điều và biện pháp thi hành Luật Trật tự, an toàn giao thông đường bộ năm 2024."
+          },
+          {
+            source: "Bài 4 • Mục 1.1.1 (Cập nhật mới)",
+            q: "Trong lĩnh vực giao thông đường sắt, văn bản nào quy định về xử lý vi phạm hành chính (có hiệu lực từ ngày 15/5/2026)?",
+            options: [
+              "Nghị định số 168/2024/NĐ-CP.",
+              "Nghị định số 238/2026/NĐ-CP.",
+              "Nghị định số 81/2026/NĐ-CP.",
+              "Nghị định số 151/2024/NĐ-CP."
+            ],
+            ans: 2,
+            explain: "Bài 4 (Mục 1.1.1): Nghị định số 81/2026/NĐ-CP quy định về xử lý vi phạm hành chính trong lĩnh vực giao thông đường sắt (có hiệu lực 15/5/2026)."
+          },
+          {
+            source: "Bài 4 • Mục 1.1.2 (Tìm câu sai)",
+            q: "Tìm nhận định SAI về vai trò của pháp luật về bảo đảm trật tự, an toàn giao thông:",
+            options: [
+              "Bảo vệ tính mạng, sức khỏe con người và tạo lập trật tự, kỷ cương xã hội.",
+              "Là công cụ quản lý nhà nước hiệu quả và cơ sở xử lý vi phạm minh bạch.",
+              "Thúc đẩy phát triển kinh tế – xã hội và nâng cao văn hóa giao thông.",
+              "Thay thế hoàn toàn vai trò xây dựng kết cấu hạ tầng giao thông và giáo dục gia đình."
+            ],
+            ans: 3,
+            explain: "Bài 4 (Mục 1.1.2): Pháp luật BĐTT, ATGT có 6 vai trò (bảo vệ tính mạng sức khỏe, tạo lập trật tự kỷ cương, công cụ QLNN, cơ sở xử lý minh bạch, thúc đẩy KT-XH, nâng cao văn hóa giao thông), không thay thế việc xây dựng hạ tầng."
+          },
+          {
+            source: "Bài 4 • Mục 2.1",
+            q: "Vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông bao gồm hai dạng vi phạm nào?",
+            options: [
+              "Vi phạm dân sự và vi phạm kỷ luật lao động.",
+              "Vi phạm hành chính và vi phạm hình sự (cấu thành các tội xâm phạm an toàn giao thông).",
+              "Vi phạm đạo đức nghề nghiệp và vi phạm quy chế nội bộ.",
+              "Vi phạm hành chính và vi phạm hợp đồng kinh tế."
+            ],
+            ans: 1,
+            explain: "Bài 4 (Mục 2.1): Vi phạm pháp luật về BĐTT, ATGT có 2 dạng vi phạm là vi phạm hành chính và vi phạm hình sự (cấu thành các tội xâm phạm an toàn giao thông)."
+          },
+          {
+            source: "Bài 4 • Mục 2.2 (Tìm câu sai)",
+            q: "Tìm nhận định SAI về các dấu hiệu cơ bản của vi phạm hành chính xảy ra trong bảo đảm trật tự, an toàn giao thông:",
+            options: [
+              "Có tính nguy hiểm cho xã hội.",
+              "Có tính trái pháp luật về bảo đảm trật tự, an toàn giao thông.",
+              "Có tính có lỗi và là hành vi bị xử phạt hành chính.",
+              "Bắt buộc phải gây ra hậu quả chết người hoặc thiệt hại tài sản đặc biệt nghiêm trọng."
+            ],
+            ans: 3,
+            explain: "Bài 4 (Mục 2.2): 4 dấu hiệu cơ bản của VPHC về BĐTT, ATGT là: tính nguy hiểm cho xã hội; tính trái pháp luật về BĐTT, ATGT; tính có lỗi; là hành vi bị xử phạt hành chính (chưa đến mức cấu thành tội phạm)."
+          },
+          {
+            source: "Bài 4 • Mục 2.2",
+            q: "Các dấu hiệu pháp lý cấu thành tội phạm xâm phạm an toàn giao thông bao gồm 4 yếu tố nào?",
+            options: [
+              "Khách thể, mặt khách quan, chủ thể và mặt chủ quan.",
+              "Nguyên nhân, điều kiện, hậu quả và hình phạt.",
+              "Hành vi, công cụ, địa điểm và thời gian.",
+              "Lỗi cố ý, động cơ, mục đích và nhân thân người phạm tội."
+            ],
+            ans: 0,
+            explain: "Bài 4 (Mục 2.2): 4 dấu hiệu pháp lý của tội phạm ATGT gồm: Khách thể, Mặt khách quan, Chủ thể, Mặt chủ quan."
+          },
+          {
+            source: "Bài 4 • Mục 2.3 (Tìm câu sai)",
+            q: "Đâu KHÔNG phải là một trong ba nguyên nhân, điều kiện của tình hình vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông được nêu trong bài giảng?",
+            options: [
+              "Quản lý nhà nước về hoạt động giao thông còn nhiều yếu kém, hạn chế.",
+              "Sự không tương thích giữa các yếu tố cơ bản cấu thành hoạt động giao thông vận tải quốc gia.",
+              "Tác động tiêu cực của các yếu tố thiên nhiên, môi trường đối với người tham gia giao thông.",
+              "Việt Nam đã hoàn chỉnh 100% hệ thống giao thông thông minh nên người dân chủ quan."
+            ],
+            ans: 3,
+            explain: "Bài 4 (Mục 2.3): Ba nguyên nhân, điều kiện gồm: (1) Quản lý NN còn yếu kém, hạn chế; (2) Sự không tương thích giữa các yếu tố cơ bản cấu thành hoạt động GTVT quốc gia; (3) Tác động tiêu cực của thiên nhiên, môi trường."
+          },
+          {
+            source: "Bài 4 • Mục 2.1",
+            q: "Hoạt động của các cơ quan Nhà nước, các tổ chức xã hội và công dân bằng nhiều hình thức, biện pháp hướng đến việc TRIỆT TIÊU các nguyên nhân, điều kiện của VPPL về BĐTT, ATGT được gọi là gì?",
+            options: [
+              "Đấu tranh chống vi phạm pháp luật về BĐTT, ATGT.",
+              "Phòng ngừa vi phạm pháp luật về BĐTT, ATGT.",
+              "Xử phạt vi phạm hành chính về BĐTT, ATGT.",
+              "Điều tra, truy tố tội phạm ATGT."
+            ],
+            ans: 1,
+            explain: "Bài 4 (Mục 2.1): Phòng ngừa hướng đến triệt tiêu các nguyên nhân, điều kiện nhằm ngăn chặn, hạn chế và loại trừ VPPL; còn Đấu tranh là cơ quan QLNN có thẩm quyền nắm tình hình, phát hiện và xử lý hành vi vi phạm."
+          },
+          {
+            source: "Bài 4 • Mục 2.1",
+            q: "Chủ thể tiến hành hoạt động “Đấu tranh chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông” (phát hiện hành vi vi phạm và áp dụng biện pháp xử lý tương ứng) là:",
+            options: [
+              "Mọi cá nhân tham gia giao thông tự ý xử phạt lẫn nhau.",
+              "Các cơ quan quản lý nhà nước có thẩm quyền căn cứ vào quy định của pháp luật.",
+              "Các câu lạc bộ sinh viên tình nguyện.",
+              "Các doanh nghiệp vận tải hành khách."
+            ],
+            ans: 1,
+            explain: "Bài 4 (Mục 2.1): Đấu tranh chống VPPL về BĐTT, ATGT là hoạt động của các cơ quan quản lý nhà nước có thẩm quyền căn cứ quy định pháp luật để phát hiện và áp dụng biện pháp xử lý tương ứng."
+          },
+          {
+            source: "Bài 4 • Mục 2.2",
+            q: "Trong hệ thống chủ thể phòng, chống VPPL về BĐTT, ATGT, cơ quan nào thực hiện chức năng giữ quyền công tố và kiểm sát việc tuân theo pháp luật đối với hoạt động điều tra, xét xử, thi hành án?",
+            options: [
+              "Quốc hội và Hội đồng nhân dân các cấp.",
+              "Ủy ban nhân dân các cấp.",
+              "Viện kiểm sát.",
+              "Cơ quan quản lý kinh tế, xây dựng."
+            ],
+            ans: 2,
+            explain: "Bài 4 (Mục 2.2): Viện kiểm sát kiểm soát việc tuân theo pháp luật đối với hoạt động điều tra, xét xử, thi hành án, giam giữ, giáo dục cải tạo phạm nhân và giữ quyền công tố."
+          },
+          {
+            source: "Bài 4 • Mục 2.2",
+            q: "Trong phòng, chống VPPL về BĐTT, ATGT, chủ thể nào có nhiệm vụ tập trung nguồn lực xây dựng và phát triển đồng bộ kết cấu hạ tầng giao thông, nâng cao năng lực vận tải, bảo đảm giao thông thông suốt, an toàn?",
+            options: [
+              "Cơ quan quản lý kinh tế, giao thông, xây dựng.",
+              "Tòa án nhân dân các cấp.",
+              "Các tổ chức quần chúng tự quản.",
+              "Viện kiểm sát nhân dân."
+            ],
+            ans: 0,
+            explain: "Bài 4 (Mục 2.2): Cơ quan quản lý kinh tế, giao thông, xây dựng tập trung nguồn lực xây dựng và phát triển đồng bộ kết cấu hạ tầng giao thông, nâng cao năng lực vận tải, đảm bảo giao thông thông suốt, an toàn."
+          },
+          {
+            source: "Bài 4 • Mục 2.2",
+            q: "Nhiệm vụ của Tòa án các cấp trong công tác phòng, chống vi phạm pháp luật về BĐTT, ATGT là gì?",
+            options: [
+              "Ban hành các đạo luật về giao thông đường bộ.",
+              "Cấp giấy phép lái xe và đăng kiểm phương tiện.",
+              "Trực tiếp tuần tra kiểm soát nồng độ cồn trên đường cao tốc.",
+              "Thông qua hoạt động xét xử công minh đúng pháp luật, phát hiện nguyên nhân, điều kiện tội phạm để Chính phủ, các ngành, các cấp kịp thời ngăn chặn, loại trừ."
+            ],
+            ans: 3,
+            explain: "Bài 4 (Mục 2.2): Tòa án xét xử công minh đúng pháp luật; phát hiện những nguyên nhân, điều kiện của tội phạm để Chính phủ, các ngành, các cấp kịp thời có biện pháp ngăn chặn, loại trừ."
+          },
+          {
+            source: "Bài 4 • Mục 2.2",
+            q: "Chủ thể nào giữ vai trò đề ra các chủ trương, đường lối, chính sách về BĐTT, ATGT làm cơ sở chỉ đạo để Nhà nước, các cơ quan đoàn thể, tổ chức và công dân thực hiện?",
+            options: [
+              "Chính phủ.",
+              "Đảng Cộng sản Việt Nam.",
+              "Bộ Giao thông vận tải.",
+              "Tổng liên đoàn Lao động."
+            ],
+            ans: 1,
+            explain: "Bài 4 (Mục 2.2): Đảng Cộng sản Việt Nam đề ra các chủ trương, đường lối, chính sách về BĐTTATGT làm cơ sở chỉ đạo."
+          },
+          {
+            source: "Bài 4 • Mục 2.3",
+            q: "Phong trào toàn dân tham gia phòng, chống VPPL về bảo đảm trật tự, an toàn giao thông cần được tổ chức gắn liền với việc vận động thực hiện phong trào lớn nào?",
+            options: [
+              "Phong trào “Toàn dân tham gia bảo vệ an ninh Tổ quốc”.",
+              "Phong trào “Toàn dân thi đua xuất khẩu hàng hóa”.",
+              "Phong trào “Xóa mù chữ và phổ cập tin học”.",
+              "Phong trào “Doanh nghiệp hội nhập quốc tế”."
+            ],
+            ans: 0,
+            explain: "Bài 4 (Mục 2.3): Gắn với vận động thực hiện phong trào “Toàn dân tham gia bảo vệ an ninh Tổ quốc”, huy động sức mạnh của cả hệ thống chính trị nhất là ở cơ sở."
+          },
+          {
+            source: "Bài 4 • Mục 2.4.1",
+            q: "Theo trách nhiệm của nhà trường trong phòng, chống VPPL về BĐTT, ATGT, nhà trường cần áp dụng biện pháp gì đối với sinh viên vi phạm điều khiển xe mô tô, xe gắn máy, xe máy điện khi không có giấy phép lái xe và giấy tờ cần thiết?",
+            options: [
+              "Bỏ qua nếu vi phạm xảy ra ngoài giờ học.",
+              "Có biện pháp kiểm tra, giám sát và xử lý kỷ luật đối với sinh viên vi phạm.",
+              "Chỉ nhắc nhở miệng mà không cần giám sát.",
+              "Yêu cầu sinh viên tự hòa giải với nhau."
+            ],
+            ans: 1,
+            explain: "Bài 4 (Mục 2.4.1): Trường học có biện pháp kiểm tra, giám sát và xử lý kỷ luật đối với sinh viên vi phạm điều khiển xe mô tô, xe gắn máy, xe máy điện khi không có giấy phép lái xe và các giấy tờ cần thiết khác."
+          },
+          {
+            source: "Bài 4 • Mục 2.4.1",
+            q: "Trong công tác tuyên truyền đối với đoàn viên, thanh niên và sinh viên, nhà trường tổ chức vận động, ký cam kết thực hiện nghiêm quy định nào về văn hóa giao thông?",
+            options: [
+              "“Đã uống rượu, bia – không lái xe”.",
+              "“Chỉ đội mũ bảo hiểm khi đi trên đường cao tốc”.",
+              "“Ưu tiên đi nhanh tại các nút giao không có đèn tín hiệu”.",
+              "“Chỉ học luật giao thông sau khi tốt nghiệp”."
+            ],
+            ans: 0,
+            explain: "Bài 4 (Mục 2.4.1): Vận động, ký cam kết đối với đoàn viên, thanh niên thực hiện tốt tiêu chí văn hóa giao thông và thực hiện nghiêm quy định “Đã uống rượu, bia – không lái xe”."
+          },
+          {
+            source: "Bài 4 • Mục 2.4.2",
+            q: "Ngoài việc chấp hành luật, tuyên truyền vận động và xây dựng văn hóa giao thông, sinh viên còn có trách nhiệm tham gia đầy đủ hoạt động nào do Đoàn Thanh niên tổ chức?",
+            options: [
+              "Các bài học ngoại khóa do Đoàn Thanh niên tổ chức về an toàn giao thông.",
+              "Hoạt động xử phạt hành chính thay lực lượng Cảnh sát giao thông.",
+              "Hoạt động ban hành Nghị định sửa đổi luật giao thông.",
+              "Hoạt động cấp biển số phương tiện cơ giới."
+            ],
+            ans: 0,
+            explain: "Bài 4 (Mục 2.4.2): Sinh viên có trách nhiệm tham gia đầy đủ các bài học ngoại khóa do Đoàn Thanh niên tổ chức về an toàn giao thông."
+          },
+          {
+            source: "Bài 4 • Kết luận",
+            q: "Theo phần Kết luận của bài giảng, nguyên nhân chủ yếu gây tai nạn giao thông hiện nay là do những hành vi nào của người tham gia giao thông?",
+            options: [
+              "Uống rượu, bia điều khiển phương tiện; chạy quá tốc độ quy định.",
+              "Lấn làn, lấn luồng.",
+              "Không chấp hành luật, thậm chí chống người thi hành công vụ.",
+              "Tất cả các phương án trên."
+            ],
+            ans: 3,
+            explain: "Bài 4 (Kết luận): Nguyên nhân gây tai nạn giao thông chủ yếu do uống rượu, bia điều khiển phương tiện, chạy quá tốc độ quy định, lấn làn, lấn luồng, không chấp hành — thậm chí chống người thi hành công vụ."
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Đề 6: Chuyên đề Bài 5 & Bài 6",
+        subtitle: "10 câu Danh dự, nhân phẩm + 10 câu An ninh mạng",
+        questions: [
+          {
+            source: "Bài 5 • Mục 1.1.1",
+            q: "Theo bài giảng, mối quan hệ giữa “nhân phẩm” và “danh dự” của con người được khái quát đúng nhất là:",
+            options: [
+              "Nhân phẩm là địa vị kinh tế, còn danh dự là bằng cấp của cá nhân.",
+              "Nhân phẩm là giá trị làm người của mỗi con người, còn danh dự là kết quả của quá trình xây dựng, bảo vệ nhân phẩm (sự coi trọng của dư luận xã hội).",
+              "Danh dự và nhân phẩm xuất hiện hoàn chỉnh ngay từ thời điểm mới sinh ra.",
+              "Danh dự quyết định nhân phẩm và chỉ được bảo vệ bởi dư luận xã hội."
+            ],
+            ans: 1,
+            explain: "Bài 5 (Mục 1.1.1): Nhân phẩm chính là giá trị làm người của một con người còn danh dự chính là kết quả của quá trình xây dựng, bảo vệ nhân phẩm của một con người (sự coi trọng của dư luận xã hội)."
+          },
+          {
+            source: "Bài 5 • Mục 1.1.1",
+            q: "Quyền được pháp luật bảo hộ về danh dự, nhân phẩm, sức khỏe và thân thể của mọi người được quy định tại điều nào của Hiến pháp năm 2013 và điều nào của Bộ luật Dân sự năm 2015?",
+            options: [
+              "Điều 20 Hiến pháp 2013 và Điều 34 Bộ luật Dân sự 2015.",
+              "Điều 14 Hiến pháp 2013 và Điều 155 Bộ luật Dân sự 2015.",
+              "Điều 30 Hiến pháp 2013 và Điều 20 Bộ luật Dân sự 2015.",
+              "Điều 45 Hiến pháp 2013 và Điều 100 Bộ luật Dân sự 2015."
+            ],
+            ans: 0,
+            explain: "Bài 5 (Mục 1.1.1): Điều 20 Hiến pháp năm 2013 quy định quyền bất khả xâm phạm về thân thể, được bảo hộ sức khỏe, danh dự, nhân phẩm; Điều 34 Bộ luật Dân sự 2015 quy định danh dự, nhân phẩm, uy tín là giá trị nhân thân được pháp luật bảo vệ."
+          },
+          {
+            source: "Bài 5 • Mục 1.1.1 & 1.2 (Cập nhật mới)",
+            q: "Theo bài giảng, Chương XIV Bộ luật Hình sự năm 2015 (đã được sửa đổi, bổ sung bởi Luật số 86/2025/QH15, hiệu lực từ 01/7/2025) quy định các tội xâm phạm tính mạng, sức khỏe, nhân phẩm, danh dự từ điều nào đến điều nào?",
+            options: [
+              "Từ Điều 108 đến Điều 122.",
+              "Từ Điều 123 đến Điều 156.",
+              "Từ Điều 157 đến Điều 167.",
+              "Từ Điều 235 đến Điều 246."
+            ],
+            ans: 1,
+            explain: "Bài 5 (Mục 1.1.1): Chương XIV BLHS (Điều 123 – Điều 156) quy định các tội phạm xâm phạm tính mạng, sức khỏe, nhân phẩm, danh dự của con người."
+          },
+          {
+            source: "Bài 5 • Mục 1.2",
+            q: "Trong Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017), nhóm các tội làm nhục người khác gồm: Tội hành hạ người khác, Tội làm nhục người khác và Tội vu khống lần lượt được quy định tại những điều nào?",
+            options: [
+              "Điều 141, Điều 142 và Điều 143.",
+              "Điều 150, Điều 151 và Điều 152.",
+              "Điều 140, Điều 155 và Điều 156.",
+              "Điều 152, Điều 153 và Điều 154."
+            ],
+            ans: 2,
+            explain: "Bài 5 (Mục 1.2): Tội hành hạ người khác (Điều 140), Tội làm nhục người khác (Điều 155) và Tội vu khống (Điều 156)."
+          },
+          {
+            source: "Bài 5 • Mục 1.2",
+            q: "Theo phân loại tội phạm xâm phạm danh dự, nhân phẩm trong bài giảng, những tội danh nào sau đây được xếp vào “nhóm tội khác” xâm phạm danh dự, nhân phẩm của con người?",
+            options: [
+              "Tội lây truyền HIV cho người khác; Tội cố ý truyền HIV cho người khác; Tội chống người thi hành công vụ.",
+              "Tội trộm cắp tài sản; Tội lừa đảo chiếm đoạt tài sản; Tội hủy hoại tài sản.",
+              "Tội vi phạm quy định tham gia giao thông; Tội gây ô nhiễm môi trường.",
+              "Tội đánh tráo người dưới 01 tuổi; Tội chiếm đoạt người dưới 16 tuổi."
+            ],
+            ans: 0,
+            explain: "Bài 5 (Mục 1.2): Nhóm tội khác gồm Tội lây truyền HIV cho người khác, Tội cố ý truyền HIV cho người khác và Tội chống người thi hành công vụ (do gây mặc cảm, kỳ thị hoặc xúc phạm trực tiếp uy tín, DDNP nạn nhân/cán bộ)."
+          },
+          {
+            source: "Bài 5 • Mục 1.2 (Cập nhật mới)",
+            q: "Cùng với Chương XIV BLHS (Điều 150–154), các tội mua bán người còn gắn với văn bản pháp luật mới nào có hiệu lực từ ngày 01/7/2025?",
+            options: [
+              "Luật Phòng, chống mua bán người số 53/2024/QH15 và Nghị định 162/2025/NĐ-CP.",
+              "Luật Bảo vệ môi trường số 72/2020/QH14 và Nghị định 45/2022/NĐ-CP.",
+              "Luật Đường bộ số 35/2024 và Nghị định 168/2024/NĐ-CP.",
+              "Luật An ninh mạng số 116/2025/QH15 và Nghị định 91/2020/NĐ-CP."
+            ],
+            ans: 0,
+            explain: "Bài 5 (Mục 1.2): Luật Phòng, chống mua bán người số 53/2024/QH15 có hiệu lực từ 01/7/2025 và Nghị định 162/2025/NĐ-CP ngày 29/6/2025."
+          },
+          {
+            source: "Bài 5 • Mục 2.1",
+            q: "Phòng, chống tội phạm xâm phạm danh dự, nhân phẩm được tiến hành theo hai hướng cơ bản nào, trong đó hướng nào mang tính cơ bản, chiến lược và lâu dài?",
+            options: [
+              "Hướng cơ bản, chiến lược, lâu dài là tăng hình phạt tù; hướng thứ hai là phạt tiền.",
+              "Hướng cơ bản, chiến lược, lâu dài là phát hiện, khắc phục, hạn chế và thủ tiêu các hiện tượng tiêu cực (nguyên nhân, điều kiện phạm tội); hướng thứ hai là hạn chế thấp nhất hậu quả, tác hại khi tội phạm xảy ra.",
+              "Hướng cơ bản là giao cho cộng đồng tự xử lý; hướng thứ hai là hòa giải dân sự.",
+              "Hướng cơ bản là giáo dục cải tạo sau phạm tội; hướng thứ hai là kiểm soát xuất nhập cảnh."
+            ],
+            ans: 1,
+            explain: "Bài 5 (Mục 2.1): Hai hướng cơ bản: (1) Phát hiện, khắc phục, hạn chế và đi đến thủ tiêu các hiện tượng xã hội tiêu cực là nguyên nhân, điều kiện của tình trạng phạm tội (cơ bản, chiến lược, lâu dài); (2) Hạn chế đến mức thấp nhất hậu quả, tác hại khi tội phạm xảy ra."
+          },
+          {
+            source: "Bài 5 • Mục 2.2.2 (Cập nhật mới)",
+            q: "Trong 5 nguyên tắc tổ chức hoạt động phòng, chống tội phạm xâm phạm danh dự, nhân phẩm, nguyên tắc nào gắn với yêu cầu ứng dụng công nghệ và AI phải đi đôi với bảo vệ dữ liệu, an toàn thông tin theo Nghị quyết số 57-NQ/TW (22/12/2024)?",
+            options: [
+              "Nguyên tắc pháp chế.",
+              "Nguyên tắc dân chủ.",
+              "Nguyên tắc nhân đạo trong phòng ngừa.",
+              "Nguyên tắc khoa học và tiến bộ trong phòng ngừa."
+            ],
+            ans: 3,
+            explain: "Bài 5 (Mục 2.2.2): Nguyên tắc khoa học và tiến bộ trong phòng ngừa gắn ứng dụng KHCN, AI với bảo vệ dữ liệu, an toàn thông tin theo Nghị quyết số 57-NQ/TW ngày 22/12/2024. (Nguyên tắc dân chủ gắn Nghị quyết 66-NQ/TW ngày 30/4/2025)."
+          },
+          {
+            source: "Bài 5 • Mục 2.4",
+            q: "Khi phân loại theo mức độ phòng ngừa tội phạm xâm phạm danh dự, nhân phẩm, sự khác biệt giữa “phòng ngừa chung” và “phòng chống riêng” là gì?",
+            options: [
+              "Phòng ngừa chung là phòng ngừa xã hội (tổng hợp biện pháp chính trị, kinh tế, văn hóa, pháp luật, giáo dục); phòng chống riêng là áp dụng biện pháp đặc trưng, chuyên môn của từng ngành, từng lực lượng (công an giữ vai trò nòng cốt, xung kích).",
+              "Phòng ngừa chung chỉ do công an thực hiện; phòng chống riêng do sinh viên thực hiện.",
+              "Phòng ngừa chung áp dụng cho tội ít nghiêm trọng; phòng chống riêng áp dụng cho tội đặc biệt nghiêm trọng.",
+              "Phòng ngừa chung thực hiện sau khi phạm tội; phòng chống riêng thực hiện trước khi phạm tội."
+            ],
+            ans: 0,
+            explain: "Bài 5 (Mục 2.4): Phòng ngừa chung (phòng ngừa xã hội) là tổng hợp các biện pháp chính trị, kinh tế, văn hóa, pháp luật, giáo dục; phòng chống riêng (chuyên môn) là biện pháp đặc trưng của từng ngành, từng lực lượng."
+          },
+          {
+            source: "Bài 5 • Mục 2.3 & 2.5 (Tìm câu sai)",
+            q: "Tìm nhận định SAI về trách nhiệm của sinh viên và người dân trong phòng, chống tội phạm xâm phạm danh dự, nhân phẩm:",
+            options: [
+              "Chấp hành nghiêm nội quy nhà trường và tích cực tham gia tổ thanh niên xung kích bảo vệ ANTT.",
+              "Báo tin kịp thời qua các kênh phù hợp khi phát hiện vụ việc phạm tội hoặc hành vi nghi vấn.",
+              "Tự ý điều tra, kết luận, trả đũa hoặc phát tán thông tin về người bị nghi ngờ lên mạng để răn đe.",
+              "Phát hiện các hiện tượng tiêu cực có thể dẫn đến tội phạm như cờ bạc, ma túy, quan hệ nam nữ không lành mạnh."
+            ],
+            ans: 2,
+            explain: "Bài 5 (Mục 2.3): Khuyến khích người dân, sinh viên báo tin qua các kênh phù hợp; KHÔNG tự ý điều tra, kết luận, trả đũa hoặc phát tán thông tin về người bị nghi ngờ."
+          },
+          {
+            source: "Bài 6 • Mục 1.1.1c",
+            q: "Theo định nghĩa trong bài giảng, “Hệ thống thông tin” là tập hợp gồm ba thành phần nào phục vụ tạo lập, cung cấp, truyền đưa, thu thập, xử lý, lưu trữ và trao đổi thông tin trên không gian mạng?",
+            options: [
+              "Phần cứng, phần mềm và dữ liệu.",
+              "Máy chủ, đường truyền quang học và người dùng.",
+              "Hệ điều hành, trình duyệt web và mạng xã hội.",
+              "Tường lửa, phần mềm diệt virus và mật khẩu."
+            ],
+            ans: 0,
+            explain: "Bài 6 (Mục 1.1.1c): Hệ thống thông tin là tập hợp phần cứng, phần mềm và dữ liệu được thiết lập phục vụ mục đích tạo lập, cung cấp, truyền đưa, thu thập, xử lý, lưu trữ và trao đổi thông tin trên không gian mạng."
+          },
+          {
+            source: "Bài 6 • Mục 1.2.1",
+            q: "Theo số liệu thực trạng an ninh mạng trên thế giới được nêu trong bài giảng, hai mục tiêu lớn nhất thúc đẩy tin tặc hành động (chiếm 73% và 21% số cuộc tấn công mạng) lần lượt là:",
+            options: [
+              "Tài chính (73%) và chính trị, tình báo (21%).",
+              "Chính trị, tình báo (73%) và tài chính (21%).",
+              "Giải trí cá nhân (73%) và quảng cáo (21%).",
+              "Cạnh tranh học thuật (73%) và trả thù cá nhân (21%)."
+            ],
+            ans: 0,
+            explain: "Bài 6 (Mục 1.2.1): Tài chính là mục tiêu lớn nhất thúc đẩy tin tặc hành động (73% số lượng các cuộc tấn công mạng); chính trị, tình báo là mục tiêu lớn thứ hai (21%)."
+          },
+          {
+            source: "Bài 6 • Mục 1.2.2",
+            q: "Theo báo cáo của hãng bảo mật Kaspersky và Symantec được trích dẫn trong bài giảng, Việt Nam đứng thứ mấy trên thế giới về số người dùng di động bị mã độc tấn công nhiều nhất và tỷ lệ lộ, mất bí mật nhà nước qua hệ thống thông tin giai đoạn 2001–2019 là bao nhiêu?",
+            options: [
+              "Đứng thứ 3 thế giới (3,96%) về người dùng di động bị mã độc; lộ, mất BMNN qua hệ thống thông tin chiếm trên 80% số vụ.",
+              "Đứng thứ 1 thế giới (12%) về người dùng di động bị mã độc; lộ, mất BMNN qua hệ thống thông tin chiếm dưới 20%.",
+              "Đứng thứ 10 thế giới (1%); lộ, mất BMNN qua hệ thống thông tin chiếm 50%.",
+              "Đứng thứ 6 thế giới (5%); lộ, mất BMNN qua hệ thống thông tin chiếm 30%."
+            ],
+            ans: 0,
+            explain: "Bài 6 (Mục 1.2.2): VN đứng thứ 3 (3,96%) sau Ấn Độ (8%) và Nga (4%) về người dùng di động bị mã độc tấn công nhiều nhất; từ 2001–2019 có hơn 1.100 vụ lộ, mất BMNN, trong đó qua hệ thống thông tin chiếm trên 80%."
+          },
+          {
+            source: "Bài 6 • Mục 2.1.1",
+            q: "Thuật ngữ tin rác “Spam” là viết tắt của cụm từ tiếng Anh nào và xuất hiện lần đầu tiên vào năm nào?",
+            options: [
+              "Stupid Pointless Annoying Messages, xuất hiện lần đầu năm 1978.",
+              "Special Public Advertising Mail, xuất hiện lần đầu năm 1995.",
+              "System Phishing Attack Malware, xuất hiện lần đầu năm 2000.",
+              "Simple Private Automated Message, xuất hiện lần đầu năm 1988."
+            ],
+            ans: 0,
+            explain: "Bài 6 (Mục 2.1.1): Spam viết tắt của Stupid Pointless Annoying Messages, xuất hiện lần đầu vào năm 1978 (khi một người gửi thư y hệt nhau đến 393 người cùng lúc để quảng cáo sản phẩm)."
+          },
+          {
+            source: "Bài 6 • Mục 2.1.1",
+            q: "Theo định nghĩa của từ điển Collins và phân tích trong bài giảng, ba công nghệ/hình thức tạo tin giả tinh vi phổ biến hiện nay là gì?",
+            options: [
+              "Giả hình, giả tiếng (công nghệ TTP – text to speech) và giả video.",
+              "Giả chữ ký tay, giả con dấu mộc và giả bưu thiếp.",
+              "Tấn công DDoS, dò mật khẩu và đào tiền ảo.",
+              "Sao chép đĩa CD, phát tán qua USB và gửi tin nhắn SMS."
+            ],
+            ans: 0,
+            explain: "Bài 6 (Mục 2.1.1): Hiện nay nhiều đối tượng sử dụng CNTT làm giả hình, giả tiếng (công nghệ TTP - text to speech) và giả video để tạo ra tin giả."
+          },
+          {
+            source: "Bài 6 • Mục 2.2.4",
+            q: "Hình thức chiếm đoạt tài khoản Facebook bằng cách lợi dụng cơ chế khôi phục mật khẩu thông qua việc gửi 3 mã code về cho 3 người bạn trong danh sách bạn bè được bài giảng gọi là gì?",
+            options: [
+              "Tấn công Phishing.",
+              "Chèn Trojan, Keylog.",
+              "Dò mật khẩu (Brute-force).",
+              "Lỗ hổng bảo mật “3 Friends”."
+            ],
+            ans: 3,
+            explain: "Bài 6 (Mục 2.2.4): Lỗ hổng bảo mật Facebook mang tên “3 Friends” là hình thức lấy lại mật khẩu thông qua việc sử dụng 3 người bạn bất kỳ trong danh sách bạn bè để nhận 3 mã code."
+          },
+          {
+            source: "Bài 6 • Mục 2.3.1",
+            q: "Trong Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017), các tội phạm trong lĩnh vực công nghệ thông tin, mạng viễn thông được quy định từ điều nào đến điều nào?",
+            options: [
+              "Từ Điều 235 đến Điều 246.",
+              "Từ Điều 285 đến Điều 294.",
+              "Từ Điều 123 đến Điều 156.",
+              "Từ Điều 352 đến Điều 366."
+            ],
+            ans: 1,
+            explain: "Bài 6 (Mục 2.3.1): Các điều khoản xử lý hành vi vi phạm trên không gian mạng trong lĩnh vực CNTT, mạng viễn thông gồm các Điều 285 đến 294."
+          },
+          {
+            source: "Bài 6 • Mục 2.3.1",
+            q: "Theo các điều khoản Bộ luật Hình sự được liệt kê trong bài giảng, hành vi “Xâm nhập trái phép vào mạng máy tính, mạng viễn thông hoặc phương tiện điện tử của người khác” và hành vi “Sử dụng mạng máy tính, mạng viễn thông, phương tiện điện tử thực hiện hành vi chiếm đoạt tài sản” tương ứng với các điều nào?",
+            options: [
+              "Điều 285 và Điều 286.",
+              "Điều 289 và Điều 290.",
+              "Điều 291 và Điều 292.",
+              "Điều 293 và Điều 294."
+            ],
+            ans: 1,
+            explain: "Bài 6 (Mục 2.3.1): Điều 289 là Tội xâm nhập trái phép vào mạng máy tính, mạng viễn thông hoặc phương tiện điện tử của người khác; Điều 290 là Tội sử dụng mạng máy tính, mạng viễn thông, phương tiện điện tử thực hiện hành vi chiếm đoạt tài sản."
+          },
+          {
+            source: "Bài 6 • Mục 2.3.2 (Cập nhật mới)",
+            q: "Theo bài giảng, Luật An ninh mạng năm 2025 (số 116/2025/QH15) thay thế đồng thời hai luật cũ nào và thiết lập hành lang pháp lý độc lập ở Chương V về nội dung gì?",
+            options: [
+              "Thay thế Luật ANM 2018 và Luật ATTT mạng 2015; Chương V quy định về Bảo đảm an ninh dữ liệu và mật mã dân sự.",
+              "Thay thế Bộ luật Hình sự 2015 và Luật Viễn thông 2009; Chương V quy định về Xử phạt tin nhắn rác.",
+              "Thay thế Luật Giao dịch điện tử và Luật Báo chí; Chương V quy định về Bản quyền số.",
+              "Thay thế Luật Quốc phòng 2018 và Luật Công nghệ cao; Chương V quy định về Vũ khí mạng."
+            ],
+            ans: 0,
+            explain: "Bài 6 (Mục 2.3.2): Luật ANM 2025 (116/2025/QH15) thay thế đồng thời Luật ANM 24/2018/QH14 và Luật ATTT mạng 86/2015/QH13; Chương V là “Bảo đảm an ninh dữ liệu và mật mã dân sự”."
+          },
+          {
+            source: "Bài 6 • Mục 2.3.4",
+            q: "Khi phát hiện thiết bị bị tấn công trên không gian mạng, biện pháp kỹ thuật và xử lý đúng đắn đầu tiên người dùng cần thực hiện theo bài giảng là gì?",
+            options: [
+              "Tắt ngay phần mềm diệt virus để máy chạy nhanh hơn.",
+              "Nhanh chóng ngắt kết nối mạng; sử dụng các công cụ giải mã độc; báo cho người có trách nhiệm qua đường dây nóng.",
+              "Tiếp tục đăng nhập toàn bộ tài khoản quan trọng để đổi mật khẩu trực tiếp trên máy nhiễm mã độc.",
+              "Xóa toàn bộ ổ cứng và không cần thông báo cho cơ quan chức năng."
+            ],
+            ans: 1,
+            explain: "Bài 6 (Mục 2.3.4): Khi phát hiện bị tấn công trên không gian mạng, nhanh chóng ngắt kết nối mạng; sử dụng các công cụ giải mã độc; báo cho người có trách nhiệm qua đường dây nóng."
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: "Đề 7: Bài 7 (ANPTT) & Tổng ôn Tìm câu sai",
+        subtitle: "14 câu An ninh phi truyền thống + 6 câu Tìm câu sai HUST",
+        questions: [
+          {
+            source: "Bài 7 • Mục 1.1",
+            q: "Trong thời kỳ mới hiện nay, khái niệm An ninh quốc gia được hiểu là an ninh toàn diện, bao gồm hai bộ phận nào và cốt lõi của an ninh truyền thống là gì?",
+            options: [
+              "Bao gồm an ninh truyền thống và an ninh phi truyền thống; cốt lõi của an ninh truyền thống là an ninh chính trị, an ninh quân sự, lấy Nhà nước làm trung tâm.",
+              "Bao gồm an ninh kinh tế và an ninh văn hóa; cốt lõi của an ninh truyền thống là an ninh mạng.",
+              "Bao gồm an ninh nội địa và an ninh vũ trụ; cốt lõi của an ninh truyền thống là an ninh lương thực.",
+              "Bao gồm an ninh môi trường và an ninh y tế; cốt lõi của an ninh truyền thống là an ninh tài chính."
+            ],
+            ans: 0,
+            explain: "Bài 7 (Mục 1.1): An ninh quốc gia là an ninh toàn diện gồm an ninh truyền thống và an ninh phi truyền thống; cốt lõi an ninh truyền thống là an ninh chính trị, an ninh quân sự, lấy Nhà nước làm trung tâm."
+          },
+          {
+            source: "Bài 7 • Mục 1.1",
+            q: "Khi giải quyết các mối đe dọa an ninh truyền thống, các quốc gia thường nhấn mạnh đến biện pháp nào?",
+            options: [
+              "Lấy hợp tác phi chính phủ là chính, quân sự là phụ.",
+              "Lấy biện pháp vũ trang – quân sự là chính, còn ngoại giao là hỗ trợ.",
+              "Chỉ dùng biện pháp tuyên truyền văn hóa và viện trợ y tế.",
+              "Tuyệt đối không sử dụng lực lượng quân đội."
+            ],
+            ans: 1,
+            explain: "Bài 7 (Mục 1.1): Giải quyết an ninh truyền thống thường nhấn mạnh đến lấy biện pháp vũ trang – quân sự là chính, còn ngoại giao là hỗ trợ."
+          },
+          {
+            source: "Bài 7 • Mục 1.1",
+            q: "Trong phần Khái niệm, bài giảng trình bày ba cách tiếp cận định nghĩa về an ninh phi truyền thống (ANPTT) trên thế giới và ở Việt Nam là:",
+            options: [
+              "Tiếp cận theo phương pháp loại trừ; phương pháp liệt kê; và định nghĩa theo cách gián tiếp.",
+              "Tiếp cận theo phương pháp quân sự; phương pháp hành chính; và phương pháp kinh tế.",
+              "Tiếp cận theo phương pháp định lượng; phương pháp thống kê; và phương pháp khảo sát.",
+              "Tiếp cận theo phương pháp lịch sử; phương pháp địa lý; và phương pháp pháp lý."
+            ],
+            ans: 0,
+            explain: "Bài 7 (Mục 1.1): Ba cách tiếp cận định nghĩa ANPTT gồm: (1) phương pháp mang tính loại trừ; (2) phương pháp liệt kê; (3) định nghĩa theo cách gián tiếp."
+          },
+          {
+            source: "Bài 7 • Mục 1.2",
+            q: "Theo đặc điểm phân loại trong bài giảng, an ninh phi truyền thống được chia làm hai loại nào?",
+            options: [
+              "Có tính chất nội bộ và có tính chất khu vực.",
+              "Có tính chất ngắn hạn và có tính chất dài hạn.",
+              "Có tính chất bạo lực (“mang tính phi quân sự” như khủng bố, ma túy) và phi bạo lực (như ô nhiễm môi trường, khủng hoảng tài chính, dịch bệnh).",
+              "Có tính chất tự nhiên và có tính chất lịch sử."
+            ],
+            ans: 2,
+            explain: "Bài 7 (Mục 1.2): ANPTT chia làm hai loại: có tính chất bạo lực (“mang tính phi quân sự” như khủng bố, buôn lậu ma túy, tội phạm có tổ chức xuyên quốc gia) và phi bạo lực (ô nhiễm môi trường, khủng hoảng tài chính tiền tệ, bệnh dịch truyền nhiễm...)."
+          },
+          {
+            source: "Bài 7 • Mục 1.2",
+            q: "Đặc điểm nào của an ninh phi truyền thống phản ánh việc các vấn đề tác động qua lại lẫn nhau, tạo hiệu ứng nâng cấp thành “chuỗi xích” của “vấn đề – khủng hoảng – xung đột” và có thể tích lũy tiềm tàng (“chảy máu trong”) rồi bùng phát đột xuất?",
+            options: [
+              "Chỉ tồn tại biệt lập trong từng quốc gia riêng lẻ.",
+              "Tác động qua lại lẫn nhau theo chuỗi hiệu ứng dây chuyền và thường tích lũy tiềm tàng rồi bùng phát đột xuất dưới hình thức khủng hoảng.",
+              "Luôn bắt đầu bằng chiến tranh quy ước giữa hai quân đội chính quy.",
+              "Hoàn toàn không gây ảnh hưởng đến các quốc gia lân cận."
+            ],
+            ans: 1,
+            explain: "Bài 7 (Mục 1.2): Các vấn đề ANPTT có tác động ảnh hưởng qua lại lẫn nhau (chuỗi xích vấn đề – khủng hoảng – xung đột), đồng thời thường tích lũy tiềm tàng (“lan tỏa” hoặc “chảy máu trong”) rồi bùng phát đột xuất dưới hình thức khủng hoảng."
+          },
+          {
+            source: "Bài 7 • Mục 1.3 (Tìm câu sai)",
+            q: "Đâu KHÔNG phải là một trong bốn bối cảnh nảy sinh vấn đề an ninh phi truyền thống được nêu trong bài giảng?",
+            options: [
+              "Sự biến đổi của cục diện quốc tế sau Chiến tranh lạnh.",
+              "Quá trình toàn cầu hóa diễn ra trên phạm vi rộng, tốc độ nhanh.",
+              "Các quốc gia tập trung nguồn lực phát triển kinh tế – xã hội và sự phát triển của khoa học – công nghệ.",
+              "Sự phục hồi hoàn toàn của hệ thống thuộc địa kiểu cũ trên phạm vi toàn cầu."
+            ],
+            ans: 3,
+            explain: "Bài 7 (Mục 1.3): 4 bối cảnh nảy sinh gồm: biến đổi cục diện quốc tế sau Chiến tranh lạnh; toàn cầu hóa phạm vi rộng tốc độ nhanh; các quốc gia tập trung nguồn lực phát triển KT-XH; khoa học và công nghệ phát triển."
+          },
+          {
+            source: "Bài 7 • Mục 2.1",
+            q: "Trong số 12 định hướng phát triển đất nước thời kỳ 2021–2030 được đề cập ở mục An ninh con người, có bao nhiêu định hướng trực tiếp đề cập đến “an ninh con người”?",
+            options: [
+              "01 định hướng.",
+              "02 định hướng.",
+              "05 định hướng.",
+              "12 định hướng."
+            ],
+            ans: 1,
+            explain: "Bài 7 (Mục 2.1): Trong số 12 định hướng phát triển đất nước trong thời kỳ 2021–2030, có 02 định hướng đề cập “an ninh con người”."
+          },
+          {
+            source: "Bài 7 • Mục 2.3",
+            q: "Thách thức nào được bài giảng khẳng định là vấn đề quan trọng hàng đầu của an ninh môi trường và đã trở thành thách thức an ninh phi truyền thống lớn nhất mà thế giới đang phải đối mặt?",
+            options: [
+              "Di cư bất hợp pháp xuyên biên giới.",
+              "Biến đổi khí hậu toàn cầu.",
+              "Khủng hoảng nợ công quốc gia.",
+              "Tội phạm rửa tiền qua tiền ảo."
+            ],
+            ans: 1,
+            explain: "Bài 7 (Mục 2.3): Biến đổi khí hậu toàn cầu là vấn đề quan trọng hàng đầu của an ninh môi trường và đã trở thành thách thức an ninh phi truyền thống lớn nhất mà thế giới đang phải đối mặt."
+          },
+          {
+            source: "Bài 7 • Mục 2.3",
+            q: "Trong thực trạng biến đổi khí hậu đặc thù ở nước ta, tình trạng mưa đá, lốc xoáy, sấm sét và tình trạng nước nhiễm mặn chịu tác động của cả hai chế độ thủy triều được bài giảng nêu rõ lần lượt nổi bật tại những khu vực nào?",
+            options: [
+              "Mưa đá, lốc xoáy ở khu vực Tây Nguyên; nước nhiễm mặn nặng nhất ở Cà Mau (và hạn hán kéo dài ở ĐBSCL).",
+              "Mưa đá, lốc xoáy ở ĐBSCL; nước nhiễm mặn nặng nhất ở Tây Nguyên.",
+              "Mưa đá, lốc xoáy ở Đông Nam Bộ; nước nhiễm mặn nặng nhất ở vùng núi phía Bắc.",
+              "Cả hai hiện tượng chỉ xuất hiện ở khu vực đồng bằng sông Hồng."
+            ],
+            ans: 0,
+            explain: "Bài 7 (Mục 2.3): Mưa đá, lốc xoáy, sấm sét xuất hiện nhiều nơi đặc biệt là khu vực Tây Nguyên; nước nhiễm mặn nhất là ở Cà Mau (địa hình thấp, chịu tác động cả 2 chế độ thủy triều); hạn hán kéo dài ở ĐBSCL."
+          },
+          {
+            source: "Bài 7 • Mục 2.4",
+            q: "Theo mục An ninh y tế toàn cầu, bốn loại virus làm ảnh hưởng đến con người nhiều nhất trong thế kỷ qua trước đại dịch Covid-19 được bài giảng liệt kê là:",
+            options: [
+              "HIV, SARS, H5N1, H1N1.",
+              "Ebola, Zika, Đậu mùa, Bại liệt.",
+              "Viêm gan B, Sốt xuất huyết, Lao, Sởi.",
+              "MERS, Cúm mùa thông thường, Dại, Uốn ván."
+            ],
+            ans: 0,
+            explain: "Bài 7 (Mục 2.4): Trước Covid-19, thực tế đã xuất hiện bốn loại virus làm ảnh hưởng đến con người nhiều nhất trong thế kỷ qua là HIV, SARS, H5N1, H1N1."
+          },
+          {
+            source: "Bài 7 • Mục 2.6",
+            q: "Về an ninh nguồn nước và an ninh năng lượng của Việt Nam, số liệu nào sau đây là ĐÚNG theo bài giảng?",
+            options: [
+              "Khoảng 63% tổng dòng chảy sông ngòi Việt Nam đến từ các nước láng giềng (riêng sông Mê Công là 90%, sông Hồng hơn 50%); hệ thống năng lượng dựa trên 3 trụ cột chính: dầu khí, than đá và điện lực.",
+              "Khoảng 10% dòng chảy sông ngòi đến từ nước ngoài; 3 trụ cột năng lượng là điện hạt nhân, gió và thủy triều.",
+              "Khoảng 90% dòng chảy sông Hồng đến từ nước ngoài; năng lượng trong nước tự cung ứng 100% nhu cầu.",
+              "Việt Nam hoàn toàn không chịu rủi ro về an ninh nguồn nước vì tất cả sông lớn đều bắt nguồn trong lãnh thổ."
+            ],
+            ans: 0,
+            explain: "Bài 7 (Mục 2.6): Khoảng 63% tổng dòng chảy sông ngòi VN đến từ các nước láng giềng (sông Mê Công 90%, lưu vực sông Hồng hơn 50%); hệ thống năng lượng VN dựa trên 3 trụ cột chính là dầu khí, than đá và điện lực."
+          },
+          {
+            source: "Bài 7 • Mục 3.1",
+            q: "Hội nghị Đại biểu toàn quốc giữa nhiệm kỳ khóa VII (năm 1994) của Đảng ta đã xác định 4 nguy cơ đe dọa sự tồn vong của chế độ là những nguy cơ nào?",
+            options: [
+              "Tụt hậu xa hơn về kinh tế; “diễn biến hòa bình” của các thế lực thù địch; tham nhũng và tệ quan liêu; chệch hướng xã hội chủ nghĩa.",
+              "Biến đổi khí hậu; dịch bệnh toàn cầu; khủng bố quốc tế; di cư trái phép.",
+              "Chiến tranh hạt nhân; chạy đua vũ trang; khủng hoảng dầu mỏ; thất nghiệp.",
+              "Tấn công mạng; tin giả; lạm phát phi mã; già hóa dân số."
+            ],
+            ans: 0,
+            explain: "Bài 7 (Mục 3.1): Hội nghị giữa nhiệm kỳ khóa VII (1994) xác định 4 nguy cơ: tụt hậu xa hơn về kinh tế; “diễn biến hòa bình”; tham nhũng và tệ quan liêu; chệch hướng XHCN."
+          },
+          {
+            source: "Bài 7 • Mục 3.1 (Cập nhật Đại hội XIV)",
+            q: "Theo Văn kiện Đại hội XIV của Đảng được trình bày trong bài giảng, quan điểm ứng phó với các mối đe dọa an ninh phi truyền thống xác định lấy yếu tố nào làm trung tâm, ai làm chủ thể và phương châm hành động là gì?",
+            options: [
+              "Lấy “An ninh con người” làm trung tâm, nhân dân làm chủ thể; phương châm hành động “Giữ vững bên trong là quyết định”, chủ động phòng ngừa từ sớm, từ xa.",
+              "Lấy tăng trưởng GDP bằng mọi giá làm trung tâm, doanh nghiệp nước ngoài làm chủ thể.",
+              "Lấy đối phó bị động sau khủng hoảng làm chính, giao toàn bộ cho quân đội xử lý.",
+              "Lấy tách biệt an ninh và phát triển bền vững làm nguyên tắc chỉ đạo."
+            ],
+            ans: 0,
+            explain: "Bài 7 (Mục 3.1): Quan điểm theo Văn kiện ĐH XIV lấy “An ninh con người” làm trung tâm, nhân dân làm chủ thể; phương châm “Giữ vững bên trong là quyết định”, chủ động phòng ngừa từ sớm, từ xa."
+          },
+          {
+            source: "Bài 7 • Mục 3.2",
+            q: "Bài giảng xác định huy động nguồn lực tài chính cho phòng ngừa, kiểm soát, ứng phó các mối đe dọa ANPTT thông qua những kênh nào?",
+            options: [
+              "Chỉ dựa duy nhất vào nguồn tài chính ngân sách nhà nước.",
+              "Nguồn tài chính ngân sách; nguồn tài chính doanh nghiệp; quan hệ đối tác công – tư (PPP); nguồn tài chính xã hội hóa và nguồn tài chính quốc tế.",
+              "Chỉ sử dụng vốn vay ưu đãi nước ngoài.",
+              "Chỉ huy động từ quỹ đóng góp tự nguyện của sinh viên."
+            ],
+            ans: 1,
+            explain: "Bài 7 (Mục 3.2): 5 kênh huy động tài chính gồm: ngân sách nhà nước, doanh nghiệp, đối tác công – tư, xã hội hóa và quốc tế."
+          },
+          {
+            source: "Tổng ôn Tìm câu sai • Bài 1 (Mục 2.1.2)",
+            q: "Tìm nhận định SAI về thủ đoạn chiến lược “Diễn biến hòa bình” của các thế lực thù địch trên các lĩnh vực đối với cách mạng Việt Nam:",
+            options: [
+              "Trên lĩnh vực chính trị: đòi thực hiện chế độ “đa nguyên chính trị, đa đảng đối lập”.",
+              "Trên lĩnh vực dân tộc, tôn giáo: kích động tư tưởng ly khai, tự trị hòng lập vương quốc, nhà nước riêng.",
+              "Trên lĩnh vực đối ngoại: tích cực hỗ trợ Việt Nam thắt chặt tình đoàn kết hữu nghị với Trung Quốc, Lào và Campuchia.",
+              "Trên lĩnh vực tư tưởng – văn hóa: hạ thấp giá trị văn hóa truyền thống, truyền bá lối sống thực dụng vào thế hệ trẻ."
+            ],
+            ans: 2,
+            explain: "Bài 1 (Mục 2.1.2): Trên lĩnh vực đối ngoại, các thế lực thù địch cản trở dự án đầu tư quốc tế, tuyên truyền gây chia rẽ Việt Nam với các nước, đặc biệt là gây chia rẽ Việt Nam với Trung Quốc, Lào và Campuchia."
+          },
+          {
+            source: "Tổng ôn Tìm câu sai • Bài 2 (Mục 2.4.2)",
+            q: "Tìm nhận định SAI về quan điểm, nguyên tắc giải quyết vấn đề tôn giáo trong cách mạng XHCN:",
+            options: [
+              "Tôn trọng và bảo đảm quyền tự do tín ngưỡng và không tín ngưỡng của công dân, kiên quyết bài trừ mê tín dị đoan.",
+              "Phân biệt rõ hai mặt chính trị và tư tưởng trong giải quyết vấn đề tôn giáo.",
+              "Quán triệt quan điểm lịch sử cụ thể khi giải quyết vấn đề tôn giáo.",
+              "Sử dụng mệnh lệnh hành chính cưỡng chế để nhanh chóng xóa bỏ tôn giáo khi cần thiết."
+            ],
+            ans: 3,
+            explain: "Bài 2 (Mục 2.4.2): Chủ nghĩa Mác – Lênin khẳng định tuyệt đối KHÔNG được sử dụng mệnh lệnh hành chính cưỡng chế để tuyên truyền, xóa bỏ tôn giáo."
+          },
+          {
+            source: "Tổng ôn Tìm câu sai • Bài 3 (Mục 2.3a)",
+            q: "Tìm nhận định SAI về nhiệm vụ của các chủ thể trong phòng, chống vi phạm pháp luật về bảo vệ môi trường:",
+            options: [
+              "Bộ Nông nghiệp và Môi trường ban hành theo thẩm quyền các văn bản QPPL và hệ thống quy chuẩn kỹ thuật quốc gia về môi trường.",
+              "Bộ Xây dựng quản lý BVMT đối với hoạt động xây dựng cơ bản và xử lý chất thải rắn trong phạm vi quản lý.",
+              "Bộ Y tế ban hành quy chế quản lý chất thải y tế và quản lý BVMT tại các cơ sở y tế.",
+              "Bộ Tài chính trực tiếp ban hành hệ thống quy chuẩn kỹ thuật quốc gia về môi trường thay cho Bộ Nông nghiệp và Môi trường."
+            ],
+            ans: 3,
+            explain: "Bài 3 (Mục 2.3a): Bộ Nông nghiệp và Môi trường mới là cơ quan ban hành hệ thống quy chuẩn kỹ thuật quốc gia; Bộ Tài chính trực tiếp chỉ đạo, hướng dẫn Tổng cục Hải quan kiểm tra giám sát hoạt động nhập khẩu."
+          },
+          {
+            source: "Tổng ôn Tìm câu sai • Bài 4 (Mục 2.4.1)",
+            q: "Tìm nhận định SAI về trách nhiệm của nhà trường trong tuyên truyền, phòng chống vi phạm pháp luật về BĐTT, ATGT:",
+            options: [
+              "Tuyên truyền sinh viên nghiêm chỉnh chấp hành quy định không sử dụng rượu, bia khi điều khiển phương tiện.",
+              "Tuyên truyền phải đội mũ bảo hiểm khi ngồi trên mô tô, xe gắn máy; riêng xe máy điện và xe đạp điện không cần đội mũ bảo hiểm.",
+              "Tổ chức các đội tình nguyện phối hợp với lực lượng chức năng phân luồng, điều tiết giao thông tại nơi trọng điểm.",
+              "Kiểm tra, giám sát và xử lý kỷ luật sinh viên điều khiển mô tô, xe gắn máy, xe máy điện không có GPLX và giấy tờ cần thiết."
+            ],
+            ans: 1,
+            explain: "Bài 4 (Mục 2.4.1): Phải đội mũ bảo hiểm khi ngồi trên mô tô, xe gắn máy, xe máy điện và xe đạp điện."
+          },
+          {
+            source: "Tổng ôn Tìm câu sai • Bài 5 (Mục 1.1.2)",
+            q: "Tìm nhận định SAI về dấu hiệu pháp lý của các tội xâm phạm danh dự, nhân phẩm của con người:",
+            options: [
+              "Đối tượng tác động là con người cụ thể còn sống (tính từ khi sinh ra cho đến khi chết).",
+              "Phần lớn các tội phạm thuộc Chương XIV Bộ luật Hình sự có cấu thành vật chất, hậu quả là yếu tố bắt buộc.",
+              "Phần lớn các tội xâm phạm danh dự, nhân phẩm được thực hiện với lỗi cố ý trực tiếp.",
+              "Pháp nhân thương mại là chủ thể của mọi tội xâm phạm nhân phẩm, danh dự tương tự như tội phạm về môi trường."
+            ],
+            ans: 3,
+            explain: "Bài 5 (Mục 1.1.2): Phần chung BLHS quy định pháp nhân thương mại chỉ là chủ thể của một số tội phạm nhất định, trong đó KHÔNG có các tội xâm phạm nhân phẩm, danh dự — các tội này chỉ có thể do cá nhân thực hiện."
+          },
+          {
+            source: "Tổng ôn Tìm câu sai • Bài 6 (Mục 2.3.4)",
+            q: "Tìm nhận định SAI về các biện pháp phòng tránh, tự vệ và sử dụng kỹ thuật bảo đảm an toàn thông tin trên không gian mạng:",
+            options: [
+              "Bảo vệ tài khoản cá nhân bằng xác thực mật khẩu đa lớp và tạo thói quen quét virus trước khi mở file.",
+              "Thực hiện sao lưu dự phòng trên ổ cứng ngoài, mạng nội bộ hoặc lưu trữ đám mây (Google Drive, OneDrive).",
+              "Thường xuyên cập nhật trình duyệt, hệ điều hành và sử dụng phần mềm diệt virus uy tín được cập nhật thường xuyên.",
+              "Nên tắt chương trình diệt virus trong khi lướt web để tăng tốc độ mở các đường dẫn và tệp đính kèm lạ."
+            ],
+            ans: 3,
+            explain: "Bài 6 (Mục 2.3.4): Người dùng không được vào trang web lạ, email chưa rõ danh tính/đường dẫn đáng nghi ngờ, và KHÔNG tắt chương trình diệt virus trong mọi thời điểm."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "ctqpalo_progress_v1";
+    const LETTERS = ["A", "B", "C", "D"];
+
+    const state = {
+      currentExamId: 1,
+      mode: "exam",
+      penaltyMode: false,
+      timerEnabled: true,
+      secondsLeft: 1200,
+      timerInterval: null,
+      submitted: false,
+      filterMode: "all",
+      onlyWrongMode: false,
+      workingQuestions: [],
+      answers: {},
+      flags: {},
+      store: {
+        theme: "light",
+        penaltyMode: false,
+        bestScores: {}
+      }
+    };
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.store.theme = parsed.theme === "dark" ? "dark" : "light";
+            state.store.penaltyMode = Boolean(parsed.penaltyMode);
+            state.store.bestScores = parsed.bestScores && typeof parsed.bestScores === "object" ? parsed.bestScores : {};
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.store));
+      } catch (e) {}
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function cloneQuestions(qs) {
+      return qs.map((item, idx) => ({
+        source: item.source,
+        q: item.q,
+        options: item.options.slice(),
+        ans: item.ans,
+        explain: item.explain,
+        origIdx: idx
+      }));
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }
+      return a;
+    }
+
+    function safeShuffleOptions(item) {
+      const pinnedIdx = item.options.findIndex((opt) => /tất cả các/i.test(opt));
+      if (pinnedIdx !== -1 && item.options.length === 4) {
+        const others = [];
+        for (let i = 0; i < 4; i++) {
+          if (i !== pinnedIdx) {
+            others.push({ text: item.options[i], isCorrect: i === item.ans });
+          }
+        }
+        const shuffledOthers = shuffleArray(others);
+        const finalOpts = [
+          ...shuffledOthers,
+          { text: item.options[pinnedIdx], isCorrect: pinnedIdx === item.ans }
+        ];
+        return {
+          ...item,
+          options: finalOpts.map((o) => o.text),
+          ans: finalOpts.findIndex((o) => o.isCorrect)
+        };
+      }
+      const tagged = item.options.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      const shuffled = shuffleArray(tagged);
+      return {
+        ...item,
+        options: shuffled.map((o) => o.text),
+        ans: shuffled.findIndex((o) => o.isCorrect)
+      };
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggle");
+      btn.textContent = theme === "dark" ? "Chế độ sáng" : "Chế độ tối";
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      const timerDisplay = document.getElementById("timerDisplay");
+      if (state.mode !== "exam" || !state.timerEnabled || state.submitted) {
+        timerDisplay.style.display = "none";
+        return;
+      }
+      timerDisplay.style.display = "inline-flex";
+      timerDisplay.textContent = formatTime(state.secondsLeft);
+      state.timerInterval = setInterval(() => {
+        if (state.secondsLeft <= 1) {
+          state.secondsLeft = 0;
+          timerDisplay.textContent = "00:00";
+          stopTimer();
+          submitExam(true);
+          return;
+        }
+        state.secondsLeft -= 1;
+        timerDisplay.textContent = formatTime(state.secondsLeft);
+      }, 1000);
+    }
+
+    function getCurrentExam() {
+      return EXAMS.find((e) => e.id === state.currentExamId) || EXAMS[0];
+    }
+
+    function selectExam(examId, shuffleNow = false) {
+      const exam = EXAMS.find((e) => e.id === examId) || EXAMS[0];
+      state.currentExamId = exam.id;
+      state.submitted = false;
+      state.filterMode = "all";
+      state.onlyWrongMode = false;
+      state.answers = {};
+      state.flags = {};
+      state.secondsLeft = 1200;
+
+      let qs = cloneQuestions(exam.questions);
+      if (shuffleNow) {
+        qs = shuffleArray(qs).map(safeShuffleOptions);
+      }
+      state.workingQuestions = qs;
+
+      renderExamGrid();
+      updateControlsUI();
+      renderResultBanner();
+      renderQuestions();
+      renderSidebar();
+      startTimer();
+    }
+
+    function renderExamGrid() {
+      const grid = document.getElementById("examGrid");
+      const completedCount = EXAMS.filter((e) => state.store.bestScores[e.id]).length;
+      document.getElementById("overallProgress").textContent = `Hoàn thành: ${completedCount}/7 đề`;
+
+      grid.innerHTML = EXAMS.map((exam) => {
+        const best = state.store.bestScores[exam.id];
+        const isActive = exam.id === state.currentExamId;
+        const badgeText = best ? `Cao nhất: ${best.score.toFixed(2)}đ` : "Chưa làm";
+        return `
+          <button type="button" class="exam-card ${isActive ? "active" : ""}" data-exam-id="${exam.id}">
+            <div class="exam-card-top">
+              <span class="exam-num">Đề ${exam.id} • ${exam.questions.length} câu</span>
+              <span class="exam-score-tag ${best ? "done" : ""}">${badgeText}</span>
+            </div>
+            <div class="exam-title">${esc(exam.title.replace(/^Đề \d+:\s*/, ""))}</div>
+            <div class="exam-sub">${esc(exam.subtitle)}</div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".exam-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = Number(btn.getAttribute("data-exam-id"));
+          if (targetId === state.currentExamId) return;
+          const hasWork = Object.keys(state.answers).length > 0 && !state.submitted && state.mode === "exam";
+          if (hasWork && !confirm("Bạn đang làm dở đề hiện tại. Chuyển sang đề khác?")) return;
+          selectExam(targetId, false);
+        });
+      });
+    }
+
+    function updateControlsUI() {
+      document.getElementById("modeExamBtn").classList.toggle("active", state.mode === "exam");
+      document.getElementById("modePracticeBtn").classList.toggle("active", state.mode === "practice");
+      document.getElementById("penaltyToggle").checked = state.penaltyMode;
+      document.getElementById("timerWrap").style.display = state.mode === "exam" ? "inline-flex" : "none";
+      document.getElementById("timerToggle").checked = state.timerEnabled;
+      document.getElementById("gradingNote").textContent = state.penaltyMode
+        ? "Chuẩn trừ điểm HUST: Đúng +0,5đ; Sai -0,25đ; Bỏ trống 0đ (tối thiểu 0đ)."
+        : "Thang thường: Đúng +0,5đ; Sai hoặc bỏ trống 0đ.";
+      const exam = getCurrentExam();
+      const suffix = state.onlyWrongMode ? " (Ôn lại câu sai)" : "";
+      document.getElementById("sidebarTitle").textContent = `Phiếu trả lời — Đề ${exam.id}${suffix}`;
+    }
+
+    function computeStats() {
+      const qs = state.workingQuestions;
+      const n = qs.length || 1;
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      qs.forEach((item, idx) => {
+        const chosen = state.answers[idx];
+        if (chosen === undefined) {
+          unanswered += 1;
+        } else if (chosen === item.ans) {
+          correct += 1;
+        } else {
+          wrong += 1;
+        }
+      });
+      const perQ = 10 / n;
+      let score = correct * perQ - (state.penaltyMode ? wrong * (perQ / 2) : 0);
+      if (score < 0) score = 0;
+      return { total: n, correct, wrong, unanswered, score };
+    }
+
+    function isQuestionRevealed(idx) {
+      if (state.submitted) return true;
+      if (state.mode === "practice" && state.answers[idx] !== undefined) return true;
+      return false;
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById("questionsList");
+      const qs = state.workingQuestions;
+      const filteredIndices = [];
+      qs.forEach((item, idx) => {
+        if (!state.submitted || state.filterMode === "all") {
+          filteredIndices.push(idx);
+        } else if (state.filterMode === "wrong") {
+          if (state.answers[idx] !== undefined && state.answers[idx] !== item.ans) {
+            filteredIndices.push(idx);
+          }
+        } else if (state.filterMode === "unanswered") {
+          if (state.answers[idx] === undefined) {
+            filteredIndices.push(idx);
+          }
+        }
+      });
+
+      if (filteredIndices.length === 0) {
+        list.innerHTML = `<div class="empty-filter">Không có câu hỏi nào thuộc bộ lọc này.</div>`;
+        return;
+      }
+
+      list.innerHTML = filteredIndices.map((idx) => {
+        const item = qs[idx];
+        const chosen = state.answers[idx];
+        const revealed = isQuestionRevealed(idx);
+        const isCorrect = revealed && chosen === item.ans;
+        const isWrong = revealed && chosen !== undefined && chosen !== item.ans;
+        const cardClass = isCorrect ? "is-correct" : isWrong ? "is-wrong" : "";
+        const flagged = Boolean(state.flags[idx]);
+        const locked = state.submitted || (state.mode === "practice" && chosen !== undefined);
+
+        const optsHtml = item.options.map((optText, oIdx) => {
+          let cls = "opt-btn";
+          if (revealed) {
+            if (oIdx === item.ans) cls += " correct";
+            else if (chosen === oIdx && chosen !== item.ans) cls += " wrong";
+          } else if (chosen === oIdx) {
+            cls += " selected";
+          }
+          return `
+            <button type="button" class="${cls}" data-q="${idx}" data-opt="${oIdx}" ${locked ? "disabled" : ""}>
+              <span class="opt-letter">${LETTERS[oIdx]}</span>
+              <span>${esc(optText)}</span>
+            </button>
+          `;
+        }).join("");
+
+        const showClear = !locked && chosen !== undefined;
+        return `
+          <article class="q-card ${cardClass}" id="q-card-${idx}">
+            <div class="q-head">
+              <div class="q-meta">
+                <span class="q-badge">Câu ${idx + 1}</span>
+                <span class="q-source">${esc(item.source)}</span>
+              </div>
+              <div class="q-tools">
+                ${showClear ? `<button type="button" class="btn btn-sm clear-btn" data-q="${idx}">Bỏ chọn</button>` : ""}
+                <button type="button" class="btn btn-sm flag-btn ${flagged ? "flagged" : ""}" data-q="${idx}">
+                  ${flagged ? "Đã gắn cờ" : "Gắn cờ"}
+                </button>
+              </div>
+            </div>
+            <p class="q-text">${esc(item.q)}</p>
+            <div class="options-list">${optsHtml}</div>
+            <div class="explain-box ${revealed ? "show" : ""}">
+              <strong>Đáp án đúng: ${LETTERS[item.ans]}.</strong> ${esc(item.explain)}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qIdx = Number(btn.getAttribute("data-q"));
+          const oIdx = Number(btn.getAttribute("data-opt"));
+          if (state.submitted) return;
+          if (state.mode === "practice" && state.answers[qIdx] !== undefined) return;
+          state.answers[qIdx] = oIdx;
+          renderQuestions();
+          renderSidebar();
+        });
+      });
+
+      list.querySelectorAll(".clear-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qIdx = Number(btn.getAttribute("data-q"));
+          delete state.answers[qIdx];
+          renderQuestions();
+          renderSidebar();
+        });
+      });
+
+      list.querySelectorAll(".flag-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qIdx = Number(btn.getAttribute("data-q"));
+          state.flags[qIdx] = !state.flags[qIdx];
+          renderQuestions();
+          renderSidebar();
+        });
+      });
+    }
+
+    function renderSidebar() {
+      const qs = state.workingQuestions;
+      const navGrid = document.getElementById("navGrid");
+      let answeredCount = 0;
+      let flaggedCount = 0;
+
+      navGrid.innerHTML = qs.map((item, idx) => {
+        const chosen = state.answers[idx];
+        const flagged = Boolean(state.flags[idx]);
+        if (chosen !== undefined) answeredCount += 1;
+        if (flagged) flaggedCount += 1;
+
+        let cls = "nav-item";
+        if (isQuestionRevealed(idx)) {
+          if (chosen === item.ans) cls += " correct";
+          else if (chosen !== undefined) cls += " wrong";
+        } else if (chosen !== undefined) {
+          cls += " answered";
+        }
+        if (flagged) cls += " flagged";
+
+        return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+      }).join("");
+
+      navGrid.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-jump"));
+          if (state.submitted && state.filterMode !== "all") {
+            state.filterMode = "all";
+            renderResultBanner();
+            renderQuestions();
+          }
+          const el = document.getElementById(`q-card-${idx}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.getElementById("answeredCount").textContent = `Đã chọn: ${answeredCount}/${qs.length}`;
+      document.getElementById("flaggedCount").textContent = `Gắn cờ: ${flaggedCount}`;
+
+      const submitBtn = document.getElementById("submitBtn");
+      if (state.submitted) {
+        submitBtn.textContent = "Làm lại đề này";
+      } else {
+        submitBtn.textContent = state.mode === "practice" ? "Tổng kết điểm" : "Nộp bài & Chấm điểm";
+      }
+    }
+
+    function renderResultBanner() {
+      const banner = document.getElementById("resultBanner");
+      if (!state.submitted) {
+        banner.classList.remove("show");
+        return;
+      }
+      banner.classList.add("show");
+      const stats = computeStats();
+      document.getElementById("scoreValue").textContent = stats.score.toFixed(2);
+      document.getElementById("scoreMax").textContent = state.onlyWrongMode
+        ? `/ 10 điểm (Ôn ${stats.total} câu sai)`
+        : "/ 10 điểm";
+      document.getElementById("resultStats").innerHTML = `
+        <span class="stat-ok">Đúng: ${stats.correct}/${stats.total}</span>
+        <span class="stat-bad">Sai: ${stats.wrong}</span>
+        <span class="stat-skip">Bỏ trống: ${stats.unanswered}</span>
+        <span>${state.penaltyMode ? "Chấm trừ điểm HUST" : "Thang thường"}</span>
+      `;
+
+      const retryWrongBtn = document.getElementById("retryWrongBtn");
+      retryWrongBtn.style.display = stats.wrong > 0 ? "inline-flex" : "none";
+
+      document.querySelectorAll("#filterPills .filter-pill").forEach((pill) => {
+        const f = pill.getAttribute("data-filter");
+        pill.classList.toggle("active", f === state.filterMode);
+        if (f === "all") pill.textContent = `Tất cả (${stats.total})`;
+        if (f === "wrong") pill.textContent = `Chỉ câu sai (${stats.wrong})`;
+        if (f === "unanswered") pill.textContent = `Chưa làm (${stats.unanswered})`;
+      });
+    }
+
+    function submitExam(autoByTimeout = false) {
+      if (state.submitted) {
+        selectExam(state.currentExamId, false);
+        return;
+      }
+      const stats = computeStats();
+      if (!autoByTimeout && state.mode === "exam" && stats.unanswered > 0) {
+        const ok = confirm(`Bạn còn ${stats.unanswered} câu chưa chọn. Xác nhận nộp bài?`);
+        if (!ok) return;
+      }
+      stopTimer();
+      state.submitted = true;
+      state.filterMode = "all";
+
+      if (!state.onlyWrongMode) {
+        const prev = state.store.bestScores[state.currentExamId];
+        if (!prev || stats.score >= prev.score) {
+          state.store.bestScores[state.currentExamId] = {
+            score: stats.score,
+            correct: stats.correct,
+            total: stats.total
+          };
+          saveStore();
+        }
+      }
+
+      renderExamGrid();
+      renderResultBanner();
+      renderQuestions();
+      renderSidebar();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function retryWrongQuestions() {
+      const wrongQs = state.workingQuestions.filter((item, idx) => {
+        return state.answers[idx] !== undefined && state.answers[idx] !== item.ans;
+      });
+      if (wrongQs.length === 0) return;
+      state.submitted = false;
+      state.filterMode = "all";
+      state.onlyWrongMode = true;
+      state.answers = {};
+      state.flags = {};
+      state.secondsLeft = wrongQs.length * 60;
+      state.workingQuestions = cloneQuestions(wrongQs).map(safeShuffleOptions);
+      updateControlsUI();
+      renderResultBanner();
+      renderQuestions();
+      renderSidebar();
+      startTimer();
+    }
+
+    function initEvents() {
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        state.store.theme = state.store.theme === "dark" ? "light" : "dark";
+        applyTheme(state.store.theme);
+        saveStore();
+      });
+
+      document.getElementById("modeExamBtn").addEventListener("click", () => {
+        if (state.mode === "exam") return;
+        state.mode = "exam";
+        selectExam(state.currentExamId, false);
+      });
+
+      document.getElementById("modePracticeBtn").addEventListener("click", () => {
+        if (state.mode === "practice") return;
+        state.mode = "practice";
+        selectExam(state.currentExamId, false);
+      });
+
+      document.getElementById("penaltyToggle").addEventListener("change", (e) => {
+        state.penaltyMode = e.target.checked;
+        state.store.penaltyMode = state.penaltyMode;
+        saveStore();
+        updateControlsUI();
+        if (state.submitted) renderResultBanner();
+      });
+
+      document.getElementById("timerToggle").addEventListener("change", (e) => {
+        state.timerEnabled = e.target.checked;
+        if (state.timerEnabled) {
+          state.secondsLeft = state.workingQuestions.length * 60;
+        }
+        startTimer();
+      });
+
+      document.getElementById("shuffleBtn").addEventListener("click", () => {
+        const hasWork = Object.keys(state.answers).length > 0 && !state.submitted;
+        if (hasWork && !confirm("Xáo trộn sẽ làm mới các lựa chọn đang làm của đề này. Tiếp tục?")) return;
+        selectExam(state.currentExamId, true);
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        selectExam(state.currentExamId, false);
+      });
+
+      document.getElementById("submitBtn").addEventListener("click", () => {
+        submitExam(false);
+      });
+
+      document.getElementById("retryWrongBtn").addEventListener("click", retryWrongQuestions);
+      document.getElementById("retryAllBtn").addEventListener("click", () => {
+        selectExam(state.currentExamId, false);
+      });
+      document.getElementById("nextExamBtn").addEventListener("click", () => {
+        const nextId = state.currentExamId >= EXAMS.length ? 1 : state.currentExamId + 1;
+        selectExam(nextId, false);
+      });
+
+      document.querySelectorAll("#filterPills .filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.filterMode = pill.getAttribute("data-filter");
+          renderResultBanner();
+          renderQuestions();
+        });
+      });
+    }
+
+    loadStore();
+    state.penaltyMode = state.store.penaltyMode;
+    applyTheme(state.store.theme);
+    initEvents();
+    selectExam(1, false);
+  </script>
+</body>
+</html>
